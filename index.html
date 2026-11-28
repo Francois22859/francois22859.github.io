@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Franco Vision · Alexandru-Ionuț Duică</title>
+<meta name="description" content="Alexandru-Ionuț „Franco” Duică: AI Creative Producer, Social Media Manager și automatizări GoHighLevel. Producție video, video AI și sisteme care aduc clienți.">
+<meta property="og:title" content="Franco Vision · Alexandru-Ionuț Duică">
+<meta property="og:description" content="AI Creative Producer · Social Media Manager · Automatizări GHL">
+<meta property="og:image" content="assets/franco.jpg">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0c0f'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='800' font-size='34' fill='%23ff8a3d'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0c0f;
+    --bg-2: #111318;
+    --card: #15181e;
+    --line: #23272f;
+    --ink: #f2f3f5;
+    --muted: #9aa0ab;
+    --accent: #ff8a3d;
+    --accent-2: #ffb36b;
+    --radius: 18px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .brand { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -.02em; }
+
+  /* nav */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(11,12,15,.78); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+  .brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--accent); }
+  .brand span { color: var(--accent); }
+  .links { display: flex; gap: 26px; font-size: 14px; color: var(--muted); }
+  .links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 14px;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    white-space: nowrap;
+  }
+  .brand { white-space: nowrap; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #140a02; }
+  .btn-primary:hover { background: var(--accent-2); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 10px; padding: 8px 12px; font: inherit; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 84px 0 72px; }
+  .hero::before {
+    content: ""; position: absolute; inset: -30% -10% auto auto; width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,138,61,.22), transparent 62%);
+    pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+    font-weight: 600; margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .hero h1 { font-size: clamp(44px, 6.4vw, 76px); line-height: 1; font-weight: 700; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .role { margin-top: 18px; font-size: clamp(17px, 2vw, 21px); font-weight: 500; color: #d6d9df; }
+  .lead { margin-top: 18px; color: var(--muted); max-width: 560px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .pill {
+    font-size: 13px; color: #cfd3da; padding: 7px 13px; border-radius: 999px;
+    background: var(--bg-2); border: 1px solid var(--line);
+  }
+  .portrait { position: relative; }
+  .portrait-frame {
+    border-radius: 28px; overflow: hidden; border: 1px solid var(--line);
+    background: #000; aspect-ratio: 4/5;
+  }
+  .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .float {
+    position: absolute; background: rgba(21,24,30,.92); backdrop-filter: blur(10px);
+    border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 14px 40px rgba(0,0,0,.45);
+  }
+  .float small { display: block; color: var(--muted); font-weight: 500; font-size: 11.5px; }
+  .f1 { left: -28px; top: 14%; }
+  .f2 { right: -22px; bottom: 16%; }
+  .f1 b, .f2 b { color: var(--accent); }
+
+  /* sections */
+  section { padding: 84px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 40px; max-width: 720px; }
+  .kicker { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .sec-head h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin-top: 10px; }
+  .sec-head p { color: var(--muted); margin-top: 14px; }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; transition: border-color .2s ease, transform .2s ease;
+  }
+  .card:hover { border-color: #3a3f49; transform: translateY(-2px); }
+  .card .ico {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(255,138,61,.12); color: var(--accent); margin-bottom: 16px;
+  }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 14.5px; }
+
+  /* experience */
+  .timeline { display: grid; gap: 16px; }
+  .job { display: grid; grid-template-columns: 220px 1fr; gap: 28px; }
+  .job-side .org { font-weight: 700; font-family: "Space Grotesk", sans-serif; font-size: 18px; }
+  .job-side .tag { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .job-main h3 { font-size: 19px; }
+  .job-main ul { margin-top: 12px; padding-left: 18px; color: #c9cdd4; }
+  .job-main li { margin-bottom: 7px; }
+  .job-main li::marker { color: var(--accent); }
+
+  /* project */
+  .project {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 0; overflow: hidden; padding: 0;
+  }
+  .project-body { padding: 36px; }
+  .project-body h3 { font-size: 26px; margin: 8px 0 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
+  .chip { font-size: 12.5px; padding: 6px 11px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: #d3d6dc; }
+  .project-visual {
+    background:
+      radial-gradient(circle at 70% 30%, rgba(255,138,61,.35), transparent 55%),
+      linear-gradient(160deg, #1a1d24, #0d0e12);
+    display: grid; place-items: center; padding: 36px; min-height: 300px;
+  }
+  .qr {
+    width: 170px; background: #fff; color: #111; border-radius: 22px; padding: 18px; text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,.5); transform: rotate(-4deg);
+  }
+  .qr .code {
+    width: 100%; aspect-ratio: 1; border-radius: 10px; margin-bottom: 10px;
+    background:
+      conic-gradient(from 90deg at 25% 25%, #111 25%, transparent 0) 0 0/28px 28px,
+      repeating-linear-gradient(45deg, #111 0 4px, #fff 4px 8px);
+  }
+  .qr b { font-size: 12px; letter-spacing: .1em; }
+
+  /* skills */
+  .skill-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .skill-groups h3 { font-size: 15px; margin-bottom: 14px; color: var(--accent); font-family: Inter, sans-serif; font-weight: 600; letter-spacing: 0; }
+
+  /* placeholder sections */
+  .soon {
+    border: 1.5px dashed #343944; border-radius: var(--radius); padding: 40px; text-align: center; color: var(--muted);
+    background: linear-gradient(180deg, rgba(255,138,61,.04), transparent);
+  }
+  .soon b { color: var(--ink); display: block; font-size: 18px; margin-bottom: 6px; font-family: "Space Grotesk", sans-serif; }
+
+  /* contact */
+  .contact-card {
+    background: linear-gradient(135deg, #1b1410, #121419 60%);
+    border: 1px solid #3a2a1f; border-radius: 28px; padding: 56px; text-align: center;
+  }
+  .contact-card h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
+  .contact-card p { color: var(--muted); margin: 16px auto 30px; max-width: 520px; }
+  .contact-card .cta { justify-content: center; }
+
+  footer { padding: 34px 0 44px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* responsive */
+  @media (max-width: 980px) {
+    .grid-4, .skill-groups { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .portrait { max-width: 420px; }
+    .project { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; gap: 10px; }
+  }
+  @media (max-width: 1060px) {
+    .links { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px; }
+    .links.open { display: flex; }
+    .links a { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+    .links a:last-child { border-bottom: 0; }
+    .menu-btn { display: block; margin-left: auto; }
+  }
+  @media (max-width: 760px) {
+    .nav .btn-primary { display: none; }
+    .wrap { padding: 0 16px; }
+    .hero { padding: 56px 0 56px; }
+    section { padding: 64px 0; }
+    .grid-4, .skill-groups { grid-template-columns: 1fr; }
+    .f1 { left: 10px; } .f2 { right: 10px; }
+    .project-body { padding: 26px; }
+    .contact-card { padding: 36px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="assets/franco.jpg" alt="">Franco<span>Vision</span></a>
+    <nav class="links" id="links">
+      <a href="#despre">Despre</a>
+      <a href="#experienta">Experiență</a>
+      <a href="#proiecte">Proiecte</a>
+      <a href="#portofoliu">Portofoliu</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificari">Certificări</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download>Descarcă CV</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Deschide meniul" aria-expanded="false">Meniu</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Producție video · AI · Social media</div>
+        <h1>Alexandru-Ionuț<br><em>„Franco”</em> Duică</h1>
+        <div class="role">AI Creative Producer · Social Media Manager · Automatizări GHL</div>
+        <p class="lead">
+          Fac conținut video care se uită până la capăt și construiesc cu AI sistemele care aduc clienți:
+          de la concept, filmare și editare până la funnel-uri și automatizări complete.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download>Descarcă CV (PDF)</a>
+          <a class="btn btn-ghost" href="#proiecte">Vezi proiectele</a>
+          <a class="btn btn-ghost" href="#contact">Contact</a>
+        </div>
+        <div class="meta">
+          <span class="pill">📍 Craiova, România</span>
+          <span class="pill">🌍 Disponibil remote</span>
+          <a class="pill" href="mailto:alexandru.duicaa@gmail.com">✉️ alexandru.duicaa@gmail.com</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="portrait-frame"><img src="assets/franco.jpg" alt="Portret Alexandru-Ionuț Duică (Franco)"></div>
+        <div class="float f1"><b>Head of Production</b><small>ORYNTECH</small></div>
+        <div class="float f2"><b>Video AI</b><small>Higgsfield · Seedance · Kling</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESPRE -->
+  <section id="despre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Despre</div>
+        <h2>Creativ, cu AI în spate și orientat spre rezultate.</h2>
+        <p>
+          La ORYNTECH am condus producția și strategia creativă, am făcut apeluri de discovery cu clienții
+          și am construit automatizări complete în GoHighLevel. Gestionez social media pentru branduri locale,
+          creez conținut pe TikTok, Instagram și YouTube și folosesc zilnic Claude, Claude Code și unelte de video AI.
+        </p>
+      </div>
+      <div class="grid-4">
+        <div class="card reveal">
+          <div class="ico">🎬</div>
+          <h3>Producție video</h3>
+          <p>Concept, filmare, editare și livrare: short-form și video pentru campanii.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico">✨</div>
+          <h3>Video &amp; imagine AI</h3>
+          <p>Cadre și clipuri generate cu Higgsfield, Seedance și Kling, integrate în producții reale.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico">📱</div>
+          <h3>Social media</h3>
+          <p>Strategie, conținut și publicare pentru branduri, cu storytelling și trenduri.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico">⚙️</div>
+          <h3>Automatizări GHL</h3>
+          <p>Funnel-uri, CRM, workflow-uri și follow-up automat în GoHighLevel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENTA -->
+  <section id="experienta">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Experiență</div>
+        <h2>Unde am lucrat și ce am făcut.</h2>
+      </div>
+      <div class="timeline">
+        <!-- TODO: adaugă perioadele (ex. „2024 – prezent”) când le primim -->
+        <div class="card job reveal">
+          <div class="job-side">
+            <div class="org">ORYNTECH</div>
+            <div class="tag">Automatizări și soluții AI</div>
+          </div>
+          <div class="job-main">
+            <h3>Head of Production &amp; Strategie Creativă</h3>
+            <ul>
+              <li>Am condus producția video: concept, filmare și editare, până la livrarea finală.</li>
+              <li>Am definit strategia creativă pentru campanii și conținutul de social media.</li>
+              <li>Am făcut apeluri de discovery cu clienții: am analizat nevoile și am calificat lead-urile pentru vânzare.</li>
+              <li>Am construit în GoHighLevel funnel-uri, workflow-uri, CRM și automatizări de follow-up.</li>
+              <li>Am lucrat cu agenți AI și am integrat instrumente AI în fluxurile echipei.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card job reveal">
+          <div class="job-side">
+            <div class="org">Pick Games Craiova</div>
+            <div class="tag">Social media</div>
+          </div>
+          <div class="job-main">
+            <h3>Social Media Manager</h3>
+            <ul>
+              <li>Gestionez contul de social media de la strategie la publicare: concept, filmare, editare și postare.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card job reveal">
+          <div class="job-side">
+            <div class="org">Independent</div>
+            <div class="tag">TikTok · Instagram · YouTube</div>
+          </div>
+          <div class="job-main">
+            <h3>Content Creator</h3>
+            <ul>
+              <li>Postez constant short-form, cu accent pe storytelling, trenduri și conținut adaptat fiecărui public.</li>
+              <li>Produc și editez singur video și audio, de la idee la publicare.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROIECTE -->
+  <section id="proiecte">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Proiecte</div>
+        <h2>Produse construite cu AI.</h2>
+      </div>
+      <div class="card project reveal">
+        <div class="project-body">
+          <div class="kicker">SaaS HoReCa · construit cu Claude Code</div>
+          <h3>ORYNTECH Guest Club</h3>
+          <p style="color:var(--muted)">
+            Platformă de fidelizare pentru restaurante și cafenele. Clienții scanează un cod QR sau ating
+            un stand NFC de pe masă, fără aplicație de instalat, iar localul primește mai multe vânzări
+            și clienți care revin.
+          </p>
+          <div class="chips">
+            <span class="chip">Meniu digital</span><span class="chip">Comenzi la masă</span>
+            <span class="chip">Puncte &amp; premii</span><span class="chip">Oferte prin SMS</span>
+            <span class="chip">Rezervări online</span><span class="chip">Recenzii</span>
+            <span class="chip">Asistent AI 24/7</span>
+          </div>
+          <a class="btn btn-primary" href="https://horeca.oryntech.ai/" target="_blank" rel="noopener">Vezi platforma ↗</a>
+        </div>
+        <div class="project-visual">
+          <div class="qr"><div class="code"></div><b>SCANEAZĂ</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTOFOLIU -->
+  <section id="portofoliu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Portofoliu</div>
+        <h2>Creații video.</h2>
+        <p>Reels, campanii, video AI și producții pentru branduri.</p>
+      </div>
+      <!-- TODO: adaugă video-urile (embed YouTube/Instagram/TikTok sau fișiere mp4) -->
+      <div class="soon reveal">
+        <b>Portofoliul se încarcă în curând</b>
+        Până atunci, vezi conținutul meu pe rețelele sociale sau cere-mi exemple direct.
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Skills</div>
+        <h2>Uneltele cu care lucrez.</h2>
+      </div>
+      <div class="skill-groups">
+        <div class="card reveal">
+          <h3>AI &amp; dezvoltare</h3>
+          <div class="chips" style="margin:0">
+            <span class="chip">Claude</span><span class="chip">Claude Code</span><span class="chip">ChatGPT</span>
+            <span class="chip">Agenți AI</span><span class="chip">Vibe coding</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Video &amp; imagine AI</h3>
+          <div class="chips" style="margin:0">
+            <span class="chip">Higgsfield</span><span class="chip">Seedance</span><span class="chip">Kling</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Marketing &amp; vânzări</h3>
+          <div class="chips" style="margin:0">
+            <span class="chip">GoHighLevel</span><span class="chip">Automatizări</span><span class="chip">Meta Ads</span>
+            <span class="chip">CRM &amp; funnels</span><span class="chip">Discovery calls</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Creativ</h3>
+          <div class="chips" style="margin:0">
+            <span class="chip">Video editing</span><span class="chip">Strategie creativă</span>
+            <span class="chip">Storytelling</span><span class="chip">Short-form</span><span class="chip">Figma</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICARI -->
+  <section id="certificari">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Certificări</div>
+        <h2>Învăț continuu.</h2>
+        <p>Cursuri Anthropic (Claude Academy) și alte certificări, cu link public de verificare.</p>
+      </div>
+      <!-- TODO: adaugă insignele Claude Academy (titlu, dată, link de verificare) -->
+      <div class="soon reveal">
+        <b>Certificări în curând</b>
+        Aici vor apărea insignele Claude Academy, fiecare cu link de verificare.
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATIE -->
+  <section id="educatie">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Educație &amp; limbi</div>
+        <h2>Studii.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal">
+          <h3>Universitatea din Craiova</h3>
+          <p>Silvicultură · 2023 – prezent</p>
+        </div>
+        <div class="card reveal">
+          <h3>Limbi străine</h3>
+          <p>Română (nativ) · Engleză (nivel mediu)</p>
+        </div>
+        <div class="card reveal">
+          <h3>Altele</h3>
+          <p>Prezentator de evenimente · Permis categoria B</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div class="kicker">Contact</div>
+        <h2 style="margin-top:10px">Hai să facem ceva care se vede.</h2>
+        <p>Producție video, conținut pentru social media sau automatizări care aduc clienți. Scrie-mi și îți răspund repede.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:alexandru.duicaa@gmail.com">Trimite un email</a>
+          <a class="btn btn-ghost" href="tel:+40724305345">+40 724 305 345</a>
+          <a class="btn btn-ghost" href="https://wa.me/40724305345" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <!-- TODO: adaugă linkurile Instagram / TikTok / LinkedIn când avem handle-urile exacte -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Alexandru-Ionuț Duică · Franco Vision</span>
+    <span>Craiova, România</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var btn = document.getElementById('menuBtn'), links = document.getElementById('links');
+  btn.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

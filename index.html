@@ -4,495 +4,824 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Franco Vision · Alexandru-Ionuț Duică</title>
-<meta name="description" content="Alexandru-Ionuț „Franco” Duică: AI Creative Producer, Social Media Manager și automatizări GoHighLevel. Producție video, video AI și sisteme care aduc clienți.">
+<meta name="description" content="Alexandru-Ionuț „Franco” Duică: creator de conținut și reclame, marketing, automatizări și AI în producția video și în cod.">
 <meta property="og:title" content="Franco Vision · Alexandru-Ionuț Duică">
-<meta property="og:description" content="AI Creative Producer · Social Media Manager · Automatizări GHL">
+<meta property="og:description" content="Creator de conținut și reclame · Marketing · Automatizări · AI">
 <meta property="og:image" content="https://francois22859.github.io/assets/franco.jpg">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23000'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='800' font-size='38' fill='%23ff5a1f'>F</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23000'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='36' fill='%23ff6a2b'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --black: #000;
-    --ink-dark: #0c0c0c;
-    --white: #f1ece3;          /* warm white */
-    --dim: #8e8a83;
-    --rule: rgba(241,236,227,.16);
-    --signal: #ff5a1f;
-    /* one muted field per project */
-    --f-sage: #c3c8b4;
-    --f-clay: #c9a58c;
-    --f-slate: #a8b1bc;
-    --f-paper: #e6dfd2;
-    --edge: clamp(16px, 4vw, 56px);
-    --ease: cubic-bezier(.22,.61,.36,1);
-    --display: "Schibsted Grotesk", Inter, Arial, sans-serif;
-    --text: Inter, -apple-system, "Segoe UI", Arial, sans-serif;
+    --bg: #000;
+    --tile: #161617;
+    --light: #f5f5f7;
+    --ink: #f5f5f7;
+    --ink-2: #86868b;
+    --ink-dark: #1d1d1f;
+    --rule: rgba(255,255,255,.12);
+    --accent: #ff6a2b;
+    --accent-2: #ff9f5a;
+    --link: #2997ff;
+    --r-lg: 28px;
+    --r-md: 18px;
+    --max: 1024px;
+    --ease: cubic-bezier(.25,.1,.25,1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Segoe UI", Roboto, Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
-    background: var(--black); color: var(--white);
-    font-family: var(--text); font-size: 16px; line-height: 1.6;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font: 400 17px/1.47 var(--font); letter-spacing: -.022em;
+    -webkit-font-smoothing: antialiased; font-optical-sizing: auto;
   }
-  a { color: inherit; }
+  a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
-  h1, h2, h3, .display { font-family: var(--display); font-weight: 700; letter-spacing: -.035em; line-height: .95; }
-  .label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
-  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 24px); padding: 0 var(--edge); }
-  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-  .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 16px; top: 12px; z-index: 99; background: var(--white); color: #000; padding: 8px 12px; }
+  .wrap { max-width: var(--max); margin-inline: auto; padding-inline: 22px; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px; }
 
-  /* ---------- header ---------- */
-  header {
-    position: fixed; inset: 0 0 auto 0; z-index: 30;
-    transition: background-color .22s var(--ease), color .22s var(--ease);
+  h1, h2, h3 { font-weight: 600; }
+  .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--accent); }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- nav: translucent material ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50; height: 48px;
+    background: rgba(22,22,23,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
   }
-  header.solid { background: rgba(0,0,0,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
-  .nav { height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--edge); }
-  .nav ul { list-style: none; display: flex; gap: 26px; }
-  .nav a { text-decoration: none; font-size: 13px; letter-spacing: .04em; }
-  .nav .ln a { position: relative; color: var(--dim); transition: color .18s var(--ease); }
-  .nav .ln a:hover, .nav .ln a:focus-visible { color: var(--white); }
-  .id { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: -.02em; text-decoration: none; }
-  .id span { color: var(--signal); }
-  .nav .rt { justify-self: end; }
-  .m-only { display: none; }
-  .menu-btn { display: none; justify-self: end; background: none; border: 1px solid var(--rule); color: var(--white); padding: 7px 12px; font: 500 13px var(--text); cursor: pointer; }
+  .nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--rule); opacity: 0; transition: opacity .3s var(--ease); }
+  .nav.scrolled::after { opacity: 1; }
+  .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .id { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .id span { color: var(--accent); }
+  .links { display: flex; gap: 28px; list-style: none; font-size: 12.5px; letter-spacing: .005em; }
+  .links a { color: rgba(245,245,247,.8); transition: color .2s var(--ease); }
+  .links a:hover { color: #fff; }
+  .menu-btn { display: none; background: none; border: 0; color: var(--ink); font: 500 13px var(--font); padding: 8px 4px; cursor: pointer; }
+
+  /* ---------- buttons with press feedback ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 22px; border-radius: 980px; font-size: 17px; font-weight: 400;
+    transition: transform .1s ease-out, background-color .2s var(--ease), color .2s var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-fill { background: var(--accent); color: #fff; }
+  .btn-fill:hover { background: #ff7d45; }
+  .btn-line { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+  .btn-line:hover { background: var(--accent); color: #fff; }
+  .btn-sm { min-height: 32px; padding: 0 14px; font-size: 13px; }
+  .more { color: var(--link); font-size: 17px; display: inline-flex; align-items: center; }
+  .more:hover { text-decoration: underline; }
+  .more::after { content: "›"; font-size: 1.2em; line-height: 1; margin-left: 4px; }
 
   /* ---------- hero ---------- */
-  .hero { min-height: 100svh; padding-top: 64px; align-items: end; position: relative; }
-  .hero-copy { grid-column: 1 / span 6; grid-row: 1; align-self: end; padding-bottom: clamp(32px, 7vh, 72px); position: relative; z-index: 2; }
-  .hero-copy .label { color: var(--dim); }
-  .hero h1 { font-size: clamp(52px, 8.2vw, 136px); margin-top: 18px; }
-  .hero h1 em { font-style: normal; color: var(--signal); }
-  .hero .pos { margin-top: 26px; max-width: 30ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.4; color: var(--white); }
-  .hero-img { grid-column: 7 / span 6; grid-row: 1; align-self: end; justify-self: end; width: min(100%, calc(100svh - 64px), 900px); aspect-ratio: 1; }
+  .hero { text-align: center; padding-top: 24px; overflow: hidden; }
+  .hero h1 { font-size: clamp(40px, 6.6vw, 72px); line-height: 1.05; letter-spacing: -.035em; margin-top: 6px; }
+  .hero h1 .stage { display: inline-block; font-size: clamp(56px, 8.4vw, 104px); line-height: .95; letter-spacing: -.045em; padding-bottom: .04em; }
+  .hero h1 .full { display: block; font-size: clamp(17px, 1.6vw, 20px); font-weight: 500; letter-spacing: -.012em; line-height: 1.3; color: var(--ink); margin-top: 4px; }
+  .hero .sub { font-size: clamp(16px, 1.5vw, 18px); line-height: 1.4; letter-spacing: -.015em; color: var(--ink-2); max-width: 46em; margin: 12px auto 0; }
+  .hero .sub b { color: var(--ink); font-weight: 600; }
+  .hero .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; position: relative; z-index: 1; }
+  .hero-img { width: min(100%, 460px, 52svh); margin: clamp(-40px, -3vw, 0px) auto 0; aspect-ratio: 1; position: relative; }
+  .hero-img::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(transparent, var(--bg)); }
   .hero-img img { width: 100%; height: 100%; object-fit: cover; }
-  .scroll-cue { position: absolute; right: var(--edge); bottom: 22px; color: var(--dim); z-index: 2; }
+  .hero-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; letter-spacing: 0; color: var(--ink-2); margin-top: -28px; position: relative; }
 
-  /* ---------- chapter heading ---------- */
-  .chap-head { padding-top: clamp(96px, 14vh, 160px); padding-bottom: 28px; align-items: end; border-bottom: 1px solid var(--rule); margin: 0 var(--edge); padding-left: 0; padding-right: 0; }
-  .chap-head .label { grid-column: 1 / span 3; color: var(--dim); }
-  .chap-head h2 { grid-column: 4 / span 9; font-size: clamp(36px, 5.4vw, 84px); }
-
-  /* ---------- project panels ---------- */
-  .work { padding: 0 var(--edge); display: grid; gap: clamp(16px, 2vw, 24px); margin-top: clamp(16px, 2vw, 24px); }
-  .panel {
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 24px);
-    color: var(--ink-dark); min-height: clamp(520px, 78vh, 820px); padding: clamp(22px, 3vw, 40px);
-    position: relative; overflow: hidden;
+  /* desktop: hero fills exactly one screen, photo takes all remaining height */
+  @media (min-width: 834px) and (min-height: 560px) {
+    .hero { display: grid; grid-template-rows: auto auto auto auto minmax(0, 1fr); justify-items: center;
+      height: calc(100svh - 48px); min-height: 600px; max-height: 1080px; position: relative; }
+    .hero h1 .stage { font-size: clamp(64px, min(9.5vw, 15svh), 128px); }
+    .hero-img { grid-row: 4 / 6; width: auto; height: 100%; max-width: 100%; min-height: 0; margin: 4px auto 0; }
+    .hero > * { grid-column: 1; }
+    .hero > .eyebrow { grid-row: 1; } .hero > h1 { grid-row: 2; } .hero > .sub { grid-row: 3; }
+    .hero .cta { grid-row: 4; align-self: start; }
+    .hero-meta { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; }
   }
-  .panel.sage { background: var(--f-sage); }
-  .panel.clay { background: var(--f-clay); }
-  .panel.slate { background: var(--f-slate); }
-  .panel.paper { background: var(--f-paper); }
-  .p-meta { grid-column: 1 / span 4; display: flex; flex-direction: column; position: relative; z-index: 2; }
-  .p-num { font-family: var(--display); font-weight: 600; font-size: 14px; }
-  .p-meta h3 { font-size: clamp(34px, 3.6vw, 56px); margin-top: auto; }
-  .p-role { margin-top: 14px; font-weight: 600; font-size: 15px; }
-  .p-info { margin-top: 6px; font-size: 13px; opacity: .72; }
-  .p-desc { margin-top: 18px; font-size: 15px; line-height: 1.55; max-width: 38ch; }
-  .p-list { margin-top: 18px; list-style: none; font-size: 14.5px; line-height: 1.5; max-width: 42ch; }
-  .p-list li { padding: 9px 0; border-top: 1px solid rgba(12,12,12,.2); }
-  .p-action {
-    margin-top: 24px; align-self: flex-start; display: inline-flex; gap: 10px; align-items: center;
-    font-weight: 600; font-size: 14px; text-decoration: none; padding: 12px 18px; background: var(--ink-dark); color: var(--white);
-    transition: background-color .18s var(--ease);
+
+  /* ---------- section heads ---------- */
+  main > section + section { margin-top: 88px; }
+  .head { text-align: center; margin-bottom: 32px; }
+  .head h2 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -.03em; margin-top: 6px; }
+
+
+  /* portofoliu header: editing timeline */
+  .pf-head { margin-bottom: 36px; }
+  .pf-head .tc { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--accent); }
+  .pf-head .rec { width: 9px; height: 9px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 0 4px rgba(255,59,48,.18); }
+  .pf-head .tc-num { margin-left: auto; font-variant-numeric: tabular-nums; letter-spacing: .02em; color: var(--ink-2); font-weight: 500; }
+  .pf-head h2 { font-size: clamp(44px, 7.4vw, 92px); line-height: .98; letter-spacing: -.045em; margin-top: 14px; }
+  .tl { position: relative; margin-top: 30px; padding-left: 34px; }
+  .tl-ruler { height: 16px; background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 1px, transparent 1px 10%) bottom/100% 10px no-repeat,
+      repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, transparent 1px 2%) bottom/100% 5px no-repeat; border-bottom: 1px solid var(--rule); }
+  .tl-track { position: relative; height: 30px; margin-top: 6px; }
+  .tl-track .lab { position: absolute; left: -34px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 600; color: var(--ink-2); }
+  .tl-track i { position: absolute; top: 0; bottom: 0; border-radius: 6px; font-style: normal; font-size: 11px; font-weight: 600; line-height: 30px; padding-left: 8px; overflow: hidden; white-space: nowrap; }
+  .tl-track.v i { background: linear-gradient(180deg, rgba(255,106,43,.55), rgba(255,106,43,.3)); box-shadow: inset 0 0 0 1px rgba(255,159,90,.6); color: #fff; }
+  .tl-track.a { height: 24px; }
+  .tl-track.a i { background: rgba(48,209,88,.18) repeating-linear-gradient(90deg, rgba(48,209,88,.7) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px rgba(48,209,88,.45);
+    -webkit-mask: linear-gradient(0deg, #000 20%, transparent 20% 30%, #000 30% 70%, transparent 70% 80%, #000 80%); }
+  .tl-head { position: absolute; top: -6px; bottom: -4px; left: 34px; width: 2px; background: #ff3b30; transform: translateX(var(--x, 0px)); will-change: transform; }
+  .tl-head::before { content: ""; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top: 8px solid #ff3b30; }
+  @media (max-width: 833px) { .tl-track i { font-size: 0; } }
+
+  /* ---------- portofoliu: firme -> clipuri ---------- */
+  .pf-list { display: grid; gap: 14px; }
+  .co { background: var(--tile); border-radius: var(--r-lg); overflow: hidden; }
+  .co-btn { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,400px);
+    align-items: center; gap: 28px; padding: 32px 36px; -webkit-tap-highlight-color: transparent; }
+  .co-btn:focus-visible { outline: 2px solid var(--link); outline-offset: -4px; border-radius: var(--r-lg); }
+  .co.co-soon .co-btn { cursor: default; }
+  .co.co-soon .pill, .co.co-soon .co-btn:hover .pill { background: rgba(255,255,255,.08); color: var(--ink-2); }
+  .co-logo { height: 34px; width: auto; display: block; }
+  .co h3 { font-size: clamp(24px, 2.8vw, 32px); line-height: 1.12; letter-spacing: -.03em; margin-top: 14px; }
+  .co .views { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; font-size: 16px; color: #d2d2d7; }
+  .co .views b { font-size: clamp(34px, 4vw, 44px); line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+  .co .what { color: #d2d2d7; font-size: 16px; line-height: 1.5; margin-top: 8px; max-width: 30em; }
+  .co .pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 15px; padding: 9px 16px 9px 18px;
+    border-radius: 980px; background: rgba(255,255,255,.1); transition: background-color .2s var(--ease), transform .1s ease-out; }
+  .co-btn:hover .pill { background: var(--accent); }
+  .co-btn:active .pill { transform: scale(.97); }
+  .co .chev { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .35s cubic-bezier(.2,.9,.25,1); }
+  .co.open .chev { transform: translateY(2px) rotate(-135deg); }
+  .stack { position: relative; aspect-ratio: 16/10; }
+  .stack .card { position: absolute; left: 8%; right: 8%; top: 10%; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #222;
+    box-shadow: 0 22px 50px -14px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.1); transition: transform .55s cubic-bezier(.2,.9,.25,1), opacity .3s; }
+  .stack .card video, .stack .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .stack .back1 { transform: translate(-7%, -9%) rotate(-5deg) scale(.9); opacity: .55; filter: blur(1px) saturate(.6); }
+  .stack .back2 { transform: translate(7%, -5%) rotate(5deg) scale(.9); opacity: .4; filter: blur(1px) saturate(.6); }
+  .stack .front { z-index: 2; }
+  .co-btn:hover .stack .back1 { transform: translate(-13%, -13%) rotate(-9deg) scale(.9); }
+  .co-btn:hover .stack .back2 { transform: translate(13%, -8%) rotate(9deg) scale(.9); }
+  .co-btn:hover .stack .front { transform: translateY(-4%) scale(1.03); }
+  .stack .count { position: absolute; right: 4%; top: 2%; z-index: 3; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600;
+    min-width: 30px; height: 30px; padding: 0 9px; border-radius: 15px; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(255,106,43,.4); }
+  .co.open .stack .card, .co.open .stack .count { opacity: 0; }
+  .drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.2,.9,.25,1); }
+  .co.open .drawer { grid-template-rows: 1fr; }
+  .drawer > div { overflow: hidden; }
+  .clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; padding: 0 36px 36px; }
+  .clip { all: unset; box-sizing: border-box; position: relative; display: block; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; cursor: pointer;
+    background: #222; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); transition: transform .1s ease-out; }
+  .clip:active { transform: scale(.98); }
+  .clip:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .clip .play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255,255,255,.2);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: grid; place-items: center; transition: transform .2s var(--ease); }
+  .clip:hover .play { transform: scale(1.08); }
+  .clip .play::before { content: ""; border-left: 15px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+  .clip .cap { position: absolute; inset: auto 0 0 0; padding: 34px 16px 14px; background: linear-gradient(transparent, rgba(0,0,0,.85)); font-size: 15px; font-weight: 600; }
+  .clip .cap small { display: block; font-size: 13px; font-weight: 400; color: #c7c7cc; }
+  .lb { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 22px; background: rgba(0,0,0,.72);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s linear .3s; }
+  .lb.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .lb video { width: min(100%, 1200px, calc((100svh - 120px) * 16 / 9)); aspect-ratio: 16/9; border-radius: 18px; background: #000; transform: scale(.94); transition: transform .45s cubic-bezier(.2,.9,.25,1); }
+  .lb.on video { transform: none; }
+  .clips.vert { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .clip.v { aspect-ratio: 9/16; }
+  @media (max-width: 833px) { .clips.vert { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .lb.v video { width: auto; height: min(calc(100svh - 80px), 1280px); max-width: 100%; aspect-ratio: 9/16; }
+  .lb .x { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; cursor: pointer; }
+  @media (max-width: 833px) {
+    .co-btn { grid-template-columns: 1fr; padding: 26px 22px; gap: 18px; }
+    .stack { order: -1; }
+    .clips { grid-template-columns: 1fr; padding: 0 22px 22px; }
   }
-  .p-action:hover, .p-action:focus-visible { background: #2b2b2b; }
-  .p-action.ghost { background: transparent; color: var(--ink-dark); padding: 0; border-bottom: 1.5px solid currentColor; }
+  @media (prefers-reduced-motion: reduce) { .stack .card, .drawer, .lb video { transition: none; } }
 
-  .p-media { grid-column: 6 / span 7; position: relative; overflow: hidden; background: rgba(12,12,12,.06); }
-  .p-media .layer { position: absolute; inset: 0; transition: transform .6s var(--ease); }
-  .panel:hover .p-media .layer, .panel:focus-within .p-media .layer { transform: scale(1.02); }
+  /* ---------- work: compact product card + separate job cards ---------- */
+  .feature { background: var(--tile); border-radius: var(--r-lg); overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,440px);
+    gap: 36px; align-items: center; padding: 34px 36px; }
+  .feature .kind { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .feature h3 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.12; letter-spacing: -.028em; margin-top: 4px; }
+  .feature .desc { font-size: 15px; line-height: 1.5; color: #a1a1a6; margin-top: 8px; max-width: 30em; }
+  .feature .feats { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; font-size: 12px; }
+  .feature .feats li { padding: 5px 10px; border-radius: 980px; background: rgba(255,255,255,.08); color: #d2d2d7; }
+  .btn-mid { min-height: 36px; padding: 0 16px; font-size: 14px; margin-top: 18px; }
+  .devices { position: relative; aspect-ratio: 440 / 360; max-width: 440px; justify-self: center; width: 100%; }
+  .devices .tab { position: absolute; right: 4%; top: 0; width: 70%; background: #0a0a0a; padding: 2.4%; border-radius: 16px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 20px 50px -20px rgba(0,0,0,.9); }
+  .devices .tab img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .devices .ph { position: absolute; left: 4%; bottom: 0; width: 28%; background: #0a0a0a; padding: 5px; border-radius: 24px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 20px 40px -12px rgba(0,0,0,.95); }
+  .devices .ph img { display: block; width: 100%; height: auto; border-radius: 19px; }
 
-  /* covers (typographic media) */
-  .cover-words { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 3vw, 40px); }
-  .cover-words span { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 6.2vw, 108px); letter-spacing: -.045em; line-height: .9; }
-  .cover-words span.o { color: transparent; -webkit-text-stroke: 1.5px var(--ink-dark); }
-  .cover-qr { display: grid; place-items: center; background: var(--ink-dark); }
-  .qr-card { width: min(46%, 240px); background: var(--white); padding: 18px; transform: rotate(-4deg); }
-  .qr-code {
-    aspect-ratio: 1; margin-bottom: 12px;
-    background:
-      conic-gradient(from 90deg at 25% 25%, #0c0c0c 25%, transparent 0) 0 0/32px 32px,
-      repeating-linear-gradient(45deg, #0c0c0c 0 4px, #f1ece3 4px 8px);
-  }
-  .qr-card b { display: block; text-align: center; font: 700 12px var(--display); letter-spacing: .16em; color: var(--ink-dark); }
-  .cover-qr .tags { position: absolute; left: clamp(16px, 2vw, 28px); bottom: clamp(16px, 2vw, 28px); right: clamp(16px, 2vw, 28px); display: flex; flex-wrap: wrap; gap: 6px; }
-  .cover-qr .tags span { font-size: 12px; color: var(--white); border: 1px solid rgba(241,236,227,.3); padding: 5px 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .chip { font-size: 12.5px; letter-spacing: .005em; padding: 5px 11px; border-radius: 980px; background: rgba(255,255,255,.08); color: #d2d2d7; }
 
-  /* ---------- studio ---------- */
-  .studio { padding-top: clamp(40px, 6vh, 72px); row-gap: 40px; }
-  .studio-img { grid-column: 1 / span 4; align-self: start; }
-  .studio-img img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.05); }
-  .studio-img figcaption { margin-top: 10px; color: var(--dim); font-size: 12px; }
-  .studio-text { grid-column: 6 / span 7; }
-  .studio-text .big { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.12; letter-spacing: -.025em; }
-  .studio-text .big em { font-style: normal; color: var(--signal); }
-  .studio-text p.body { margin-top: 28px; max-width: 58ch; color: #c9c4bb; }
-  .facts { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
-  .facts dl { border-top: 1px solid var(--rule); padding: 14px 0 18px; }
-  .facts dt { color: var(--dim); }
-  .facts dd { margin-top: 6px; font-size: 15px; }
-  .facts dd a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .xp-title { font-size: 21px; font-weight: 600; letter-spacing: -.02em; margin: 56px 0 14px; }
+  .job .period { color: var(--accent); font-size: 15px; font-weight: 600; margin-top: 8px; }
+  .head + .xp-title { margin-top: 0; }
+  .xp + .feature { margin-top: 40px; }
+  .xp { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .job { background: var(--tile); border-radius: var(--r-lg); padding: 30px 32px; }
+  .job.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 36px; }
+  .job .org { font-size: 15px; font-weight: 600; color: var(--accent); letter-spacing: -.01em; }
+  .job .org-logo { display:block; height:34px; width:auto; margin-bottom:8px; }
+    .job .org small { display: block; font-size: 14px; font-weight: 400; color: #a1a1a6; margin-top: 2px; }
+  .job h4 { font-size: 22px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; margin-top: 14px; }
+  .job p:not(.org), .job ul { font-size: 16px; line-height: 1.55; color: #d2d2d7; margin-top: 10px; }
+  .job ul { list-style: none; margin-top: 0; }
+  .job ul li { padding: 10px 0 10px 18px; position: relative; border-top: 1px solid var(--rule); }
+  .job ul li:first-child { border-top: 0; padding-top: 0; }
+  .job ul li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .job ul li:first-child::before { top: .6em; }
+  .job .more { margin-top: 14px; font-size: 16px; }
 
-  /* ---------- services handoff ---------- */
-  .services { padding: 0 var(--edge); margin-top: 8px; }
-  .svc { border-bottom: 1px solid var(--rule); }
-  .svc summary {
-    list-style: none; cursor: pointer; display: grid; grid-template-columns: 3fr 9fr; align-items: baseline;
-    padding: clamp(14px, 2vw, 22px) 0; column-gap: 24px;
-  }
-  .svc summary::-webkit-details-marker { display: none; }
-  .svc .n { color: var(--dim); font-size: 13px; }
-  .svc .t {
-    font-family: var(--display); font-weight: 700; font-size: clamp(38px, 7.4vw, 128px); letter-spacing: -.045em; line-height: .95;
-    color: var(--white); transition: color .18s var(--ease); text-wrap: balance; position: relative;
-  }
-  .svc .t::after { content: "+"; font-weight: 500; color: var(--dim); margin-left: .25em; font-size: .4em; vertical-align: .9em; transition: color .18s var(--ease); }
-  .svc[open] .t::after { content: "−"; }
-  .svc summary:hover .t, .svc summary:focus-visible .t { color: var(--signal); }
-  .svc summary:hover .t::after { color: var(--signal); }
-  .svc .detail { display: grid; grid-template-columns: 3fr 9fr; column-gap: 24px; padding-bottom: 32px; }
-  .svc .detail > div { grid-column: 2; max-width: 60ch; }
-  .svc .detail p { color: #c9c4bb; }
-  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-  .tools span { font-size: 12.5px; border: 1px solid var(--rule); padding: 5px 10px; color: var(--white); }
+  /* ---------- about ---------- */
+  .about { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center; background: var(--tile); border-radius: var(--r-lg); padding: 32px; }
+  .about img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-md); }
+  .about .lead { font-size: clamp(21px, 2.4vw, 28px); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; }
+  .about p.body { color: var(--ink-2); margin-top: 14px; font-size: 17px; }
+  /* ---------- studii și certificări ---------- */
+  .edu { background: var(--tile); border-radius: var(--r-lg); padding: 28px 34px; display: flex; align-items: center; gap: 24px; }
+  .edu-logo { height: 76px; width: auto; flex: none; }
+  .edu .t-meta { color: var(--accent); font-size: 14px; font-weight: 600; }
+  .edu h3 { font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -.03em; line-height: 1.1; margin-top: 6px; }
+  .edu p:last-child { color: var(--ink-2); font-size: 17px; margin-top: 6px; }
+  .cert-from { color: var(--ink-2); font-size: 15px; margin: 0 0 14px; }
+  .certs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .cert { display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 14px; align-items: center; padding: 12px 16px 12px 12px; background: var(--tile);
+    border-radius: 20px; color: var(--ink); text-decoration: none; transition: background-color .2s var(--ease), transform .1s ease-out; }
+  .cert:hover { background: #1f1f21; }
+  .cert:active { transform: scale(.98); }
+  .cert:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  .cert img { display: block; width: 72px; height: 72px; object-fit: cover; object-position: 50% 45%; border-radius: 14px; }
+  .cert div { padding: 0; min-width: 0; }
+  .cert h3 { font-size: 15px; line-height: 1.25; letter-spacing: -.015em; }
+  .cert p { color: var(--ink-2); font-size: 13px; margin-top: 3px; }
+  .cert .vf { color: var(--link); font-size: 13px; margin-left: 6px; }
+  .cert .vf::after { content: " ›"; }
+  @media (max-width: 833px) { .certs { grid-template-columns: repeat(2, minmax(0,1fr)); } .edu { padding: 26px 22px; } }
+  @media (max-width: 520px) { .certs { grid-template-columns: 1fr; } }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+  .fact { background: var(--tile); border-radius: var(--r-md); padding: 20px 22px; }
+  .fact dt { font-size: 12px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+  .fact dd { margin-top: 6px; font-size: 15px; line-height: 1.4; }
+  .fact dd a { color: var(--link); }
 
-  /* ---------- notes (cert / video) ---------- */
-  .notes { padding-top: clamp(72px, 10vh, 120px); row-gap: 24px; }
-  .note { grid-column: span 6; border-top: 1px solid var(--rule); padding-top: 16px; }
-  .note .label { color: var(--dim); }
-  .note h3 { font-size: clamp(24px, 2.4vw, 34px); margin-top: 14px; letter-spacing: -.025em; line-height: 1.05; }
-  .note p { color: var(--dim); margin-top: 10px; max-width: 46ch; font-size: 15px; }
+  /* ---------- services ---------- */
+  /* servicii: fundal cinematic, cadru din filmul ORYNTECH */
+  #servicii { position: relative; isolation: isolate; }
+  #servicii::before { content: ""; position: absolute; z-index: -1; top: -120px; bottom: -120px; left: calc(50% - 50vw); right: calc(50% - 50vw);
+    background: url("assets/svc-bg.jpg") center 40% / cover no-repeat; opacity: .42;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent); }
+  #servicii .svc { background: rgba(22,22,23,.72); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+  .svcs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .svc { background: var(--tile); border-radius: var(--r-lg); padding: 30px 30px 28px; }
+  .svc .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,106,43,.14); color: var(--accent); }
+  .svc .ico svg { width: 22px; height: 22px; }
+  .svc .viz { position: relative; height: 150px; border-radius: 18px; overflow: hidden; background: #0c0c0d; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); margin-bottom: 4px; }
+  /* timeline */
+  .v-tl { padding: 30px 14px 0 38px; }
+  .v-tc { position: absolute; top: 9px; right: 14px; font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); letter-spacing: .02em; }
+  .v-tr { position: relative; height: 26px; margin-bottom: 8px; }
+  .v-tr b { position: absolute; left: -26px; top: 6px; font-size: 10px; color: #6e6e73; font-weight: 600; }
+  .v-tr i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: #3a3a3e; font: 600 10px var(--font); font-style: normal; color: rgba(255,255,255,.85); padding: 7px 0 0 7px; overflow: hidden; white-space: nowrap; }
+  .v-tr.o i { background: linear-gradient(#ff7d42, #c94a12); }
+  .v-tr.a i { background: repeating-linear-gradient(90deg, #30d158 0 2px, transparent 2px 4px); -webkit-mask: radial-gradient(ellipse 60% 50% at 50% 50%, #000 40%, rgba(0,0,0,.35)); opacity: .8; }
+  .v-ph { position: absolute; top: 24px; bottom: 10px; left: 0; width: 2px; background: #ff3b30; transform: translateX(var(--x, 60px)); }
+  .v-ph::before { content: ""; position: absolute; top: -2px; left: -4px; border: 5px solid transparent; border-top: 7px solid #ff3b30; }
+  /* AI */
+  .v-ai img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(var(--b, 0px)) saturate(var(--sat, 1)); transform: scale(var(--sc, 1)); }
+  .v-prompt { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 2px; padding: 8px 12px; border-radius: 12px;
+    background: rgba(20,20,22,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 12.5px; color: #f5f5f7; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .v-caret { width: 1.5px; height: 14px; background: var(--accent); animation: vblink 1s steps(1) infinite; }
+  .v-st { margin-left: auto; padding-left: 10px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .v-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @keyframes vblink { 50% { opacity: 0; } }
+  /* social: feed de postări reale care curge */
+  .v-feed { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; padding: 0 10px;
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  .v-col { overflow: hidden; }
+  .v-col > div { display: flex; flex-direction: column; gap: 7px; }
+  .v-col img { display: block; width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 10px; }
+  .svc.on .v-col > div { animation: vfeed 28s linear infinite; }
+  .svc.on .v-col:nth-child(2) > div { animation-duration: 22s; animation-direction: reverse; }
+  .svc.on .v-col:nth-child(3) > div { animation-duration: 32s; }
+  .svc.on .v-col:nth-child(4) > div { animation-duration: 25s; animation-direction: reverse; }
+  .svc.on .v-col:nth-child(5) > div { animation-duration: 30s; }
+  @keyframes vfeed { to { transform: translateY(calc(-50% - 3.5px)); } }
+  /* automatizări: conversație cu asistentul AI */
+  .v-chat { padding: 10px 14px 12px; display: flex; flex-direction: column; }
+  .v-who { font-size: 11px; font-weight: 600; color: var(--ink-2); text-align: center; }
+  .v-msgs { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .v-msgs p { max-width: 80%; font-size: 12px; line-height: 1.35; padding: 7px 11px; border-radius: 16px; transition: opacity .35s, transform .45s cubic-bezier(.2,.9,.25,1); }
+  .v-msgs .in { align-self: flex-start; background: #2c2c2e; color: #f5f5f7; border-bottom-left-radius: 5px; }
+  .v-msgs .out { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 5px; }
+  .v-msgs .sys { align-self: center; max-width: none; font-size: 11px; color: #30d158; padding: 2px 0; }
+  .v-msgs .sys::before { content: "✓ "; }
+  .v-msgs .hide { display: none; }
+  .svc.on .v-msgs p { animation: vin .45s cubic-bezier(.2,.9,.25,1); }
+  @keyframes vin { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+  .v-msgs .typing { align-self: flex-end; background: rgba(255,106,43,.25); padding: 9px 12px; display: flex; gap: 4px; }
+  .v-msgs .typing i { width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .5; animation: vtype 1s infinite; }
+  .v-msgs .typing i:nth-child(2) { animation-delay: .15s; } .v-msgs .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes vtype { 50% { opacity: 1; transform: translateY(-2px); } }
+  .svc h3 { font-size: 24px; line-height: 1.15; letter-spacing: -.025em; margin-top: 18px; }
+  .svc p { color: var(--ink-2); font-size: 15px; line-height: 1.47; margin-top: 8px; }
+  .svc .chips { margin-top: 16px; }
+
+  .soon { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+  .soon > div { border-radius: var(--r-lg); padding: 26px 30px; box-shadow: inset 0 0 0 1px var(--rule); }
+  .soon .t-meta { color: var(--accent); font-size: 13px; font-weight: 600; }
+  .soon h3 { font-size: 21px; letter-spacing: -.02em; margin-top: 6px; }
+  .soon p { color: var(--ink-2); font-size: 15px; margin-top: 6px; }
 
   /* ---------- contact ---------- */
-  .contact { background: var(--signal); color: var(--ink-dark); margin-top: clamp(96px, 14vh, 160px); padding-top: clamp(56px, 10vh, 120px); padding-bottom: clamp(48px, 8vh, 96px); }
-  .contact .label { grid-column: 1 / span 12; }
-  .contact h2 { grid-column: 1 / span 11; font-size: clamp(52px, 10.5vw, 176px); margin-top: 24px; letter-spacing: -.05em; line-height: .88; }
-  .contact .sub { grid-column: 1 / span 5; margin-top: 40px; font-size: 17px; line-height: 1.5; }
-  .contact .actions { grid-column: 7 / span 6; margin-top: 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-  .mail {
-    display: inline-block; text-decoration: none; background: var(--ink-dark); color: var(--white);
-    font: 700 clamp(17px, 1.8vw, 24px) var(--display); letter-spacing: -.02em; padding: 18px 26px;
-    transition: background-color .18s var(--ease); word-break: break-all;
-  }
-  .mail:hover, .mail:focus-visible { background: #2b2b2b; }
-  .contact .alt { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 600; }
-  .contact .alt a { text-decoration: none; border-bottom: 1.5px solid currentColor; }
-  .contact :focus-visible { outline-color: var(--ink-dark); }
+  .contact { text-align: center; background: linear-gradient(160deg, #ff6a2b, #ff9a4d); color: #fff; border-radius: var(--r-lg); padding: 64px 28px; }
+  .contact h2 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.05; letter-spacing: -.035em; }
+  .contact p { font-size: 19px; line-height: 1.4; max-width: 30em; margin: 14px auto 0; color: rgba(255,255,255,.9); }
+  .contact .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .contact .btn-fill { background: #fff; color: var(--ink-dark); font-weight: 500; }
+  .contact .btn-fill:hover { background: #f5f5f7; }
+  .contact .btn-line { box-shadow: inset 0 0 0 1px rgba(255,255,255,.75); color: #fff; }
+  .contact .btn-line:hover { background: rgba(255,255,255,.16); }
+  .contact :focus-visible { outline-color: #fff; }
 
-  /* ---------- footer ---------- */
-  footer { padding-top: 36px; padding-bottom: 40px; font-size: 13px; color: var(--dim); row-gap: 14px; }
-  footer .c1 { grid-column: 1 / span 4; }
-  footer .c2 { grid-column: 5 / span 5; display: flex; flex-wrap: wrap; gap: 18px; }
-  footer .c3 { grid-column: 10 / span 3; justify-self: end; }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--white); }
+  footer { margin-top: 56px; border-top: 1px solid var(--rule); padding: 20px 0 32px; font-size: 12px; letter-spacing: .01em; color: var(--ink-2); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a:hover { color: var(--ink); text-decoration: underline; }
 
-  /* ---------- motion ---------- */
-  .js .rv { opacity: 0; transform: translateY(22px); }
-  .js .rv.in { opacity: 1; transform: none; transition: opacity .62s var(--ease), transform .62s var(--ease); transition-delay: calc(var(--i, 0) * 55ms); }
-  .js .p-media .layer { clip-path: inset(100% 0 0 0); }
-  .js .panel.in .p-media .layer { clip-path: inset(0 0 0 0); transition: clip-path .72s var(--ease), transform .6s var(--ease); }
+  /* ---------- motion: smooth, no overshoot ---------- */
+  .js .rv { opacity: 0; transform: translateY(24px); }
+  .js .rv.in { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 60ms); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .js .rv, .js .rv.in { opacity: 1; transform: none; transition: none; }
-    .js .p-media .layer { clip-path: none; transition: none; }
-    .panel:hover .p-media .layer, .panel:focus-within .p-media .layer { transform: none; }
+    .js .rv { transform: none; }
+    .js .rv.in { transition: opacity .2s ease; transition-delay: 0s; }
+    .btn:active { transform: none; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --ink-2: #c7c7cc; --rule: rgba(255,255,255,.35); }
+    .nav { background: #161617; }
+    .job, .svc, .fact, .about { box-shadow: inset 0 0 0 1px var(--rule); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .nav { background: #161617; backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 960px) {
-    .nav { grid-template-columns: 1fr auto; }
-    .nav .ln { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #000; border-bottom: 1px solid var(--rule); padding: 6px var(--edge) 12px; flex-direction: column; gap: 0; }
-    .nav .ln.open { display: flex; }
-    .nav .m-only { display: list-item; }
-    .nav .ln a { display: block; padding: 12px 0; font-size: 15px; color: var(--white); }
-    .nav .id { order: -1; }
-    .nav .rt { display: none; }
+  @media (max-width: 833px) {
+    .links { display: none; position: absolute; top: 48px; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: rgba(22,22,23,.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 8px 22px 16px; font-size: 17px; }
+    .links { display: flex; opacity: 0; transform: translateY(-8px); visibility: hidden; pointer-events: none;
+      transition: opacity .22s var(--ease), transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s linear .3s; }
+    .links.open { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+    @media (prefers-reduced-motion: reduce) { .links { transform: none; } }
+    .links a { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .nav-cta { display: none; }
     .menu-btn { display: block; }
-    .hero { align-content: end; }
-    .hero-img { grid-column: 1 / -1; grid-row: 1; justify-self: center; width: min(100%, 62svh); }
-    .hero-copy { grid-column: 1 / -1; grid-row: 2; padding-top: 8px; }
-    .chap-head .label, .chap-head h2 { grid-column: 1 / -1; }
-    .chap-head h2 { margin-top: 14px; }
-    .panel { min-height: 0; row-gap: 28px; }
-    .p-meta, .p-media { grid-column: 1 / -1; }
-    .p-meta h3 { margin-top: 40px; }
-    .p-media { order: 2; aspect-ratio: 4/3; }
-    .studio-img { grid-column: 1 / span 7; }
-    .studio-text { grid-column: 1 / -1; }
-    .svc summary, .svc .detail { grid-template-columns: 1fr; }
-    .svc .n { margin-bottom: 4px; }
-    .svc .detail > div { grid-column: 1; }
-    .note { grid-column: 1 / -1; }
-    .contact h2, .contact .sub, .contact .actions { grid-column: 1 / -1; }
-    footer .c1, footer .c2, footer .c3 { grid-column: 1 / -1; justify-self: start; }
+    .svcs, .soon { grid-template-columns: 1fr; }
+    .feature { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; }
+    .xp { grid-template-columns: 1fr; }
+    .job { padding: 26px 22px; }
+    .job.wide { grid-template-columns: 1fr; gap: 16px; }
+    .about { grid-template-columns: 1fr; padding: 24px; gap: 22px; text-align: center; }
+    .about img { max-width: 220px; margin: 0 auto; }
+    .facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    main > section + section { margin-top: 72px; }
   }
-  @media (max-width: 520px) {
+  @media (max-width: 430px) {
     .facts { grid-template-columns: 1fr; }
-    .hero-img { width: 100%; }
-    .p-media { aspect-ratio: 1; }
+    .hero .cta .btn { flex: 1 1 100%; }
   }
 </style>
 </head>
 <body>
-<a class="skip" href="#lucrari">Sari la conținut</a>
 
-<header id="hdr">
-  <nav class="nav" aria-label="Principală">
-    <ul class="ln" id="links">
+<header class="nav" id="nav">
+  <nav class="wrap" aria-label="Principală">
+    <a class="id" href="#top">Franco<span>Vision</span></a>
+    <ul class="links" id="links">
+      <li><a href="#portofoliu">Portofoliu</a></li>
       <li><a href="#lucrari">Lucrări</a></li>
-      <li><a href="#despre">Despre</a></li>
+      <li><a href="#certificari">Certificări</a></li>
       <li><a href="#servicii">Servicii</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li class="m-only"><a href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download>Descarcă CV (PDF)</a></li>
     </ul>
-    <a class="id" href="#top" aria-label="Franco Vision, începutul paginii">Franco<span>Vision</span></a>
-    <a class="rt label" href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download style="text-decoration:none">CV (PDF) ↓</a>
+    <a class="btn btn-fill btn-sm nav-cta" href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download>Descarcă CV</a>
     <button class="menu-btn" id="menuBtn" aria-controls="links" aria-expanded="false">Meniu</button>
   </nav>
 </header>
 
 <main id="top">
 
-  <!-- ===== 00 HERO ===== -->
-  <section class="hero grid" aria-labelledby="h-name">
-    <div class="hero-copy">
-      <p class="label rv">Producție video · AI · Social media · Craiova</p>
-      <h1 id="h-name" class="rv" style="--i:1">Alexandru-<br>Ionuț <em>„Franco”</em><br>Duică</h1>
-      <p class="pos rv" style="--i:2">Fac conținut video care se uită până la capăt și construiesc cu AI sistemele care aduc clienți.</p>
+  <!-- HERO -->
+  <section class="hero wrap" aria-labelledby="h-name">
+    <p class="eyebrow rv">Conținut · Reclame · Marketing · AI</p>
+    <h1 id="h-name" class="rv" style="--i:1"><span class="grad stage">Franco</span><span class="full">Alexandru-Ionuț Duică</span></h1>
+    <p class="sub rv" style="--i:2"><b>Producție video, marketing și soluții AI.</b> Creez conținut video și reclame, de la idee și filmare până la montaj. Dezvolt strategii de social media, construiesc aplicații și automatizez procese. Integrez inteligența artificială în producția creativă și în soluții pentru gestionarea clienților, comunicare și vânzări.</p>
+    <div class="cta rv" style="--i:3">
+      <a class="btn btn-fill" href="#portofoliu">Vezi portofoliul</a>
+      <a class="btn btn-line" href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download>Descarcă CV</a>
     </div>
-    <figure class="hero-img">
+    <figure class="hero-img rv" style="--i:4">
       <img src="assets/franco.jpg" width="900" height="900" alt="Portret Alexandru-Ionuț „Franco” Duică, în tricou alb, pe fundal negru" fetchpriority="high">
     </figure>
-    <span class="scroll-cue label" aria-hidden="true">Lucrări ↓</span>
   </section>
 
-  <!-- ===== 01 LUCRĂRI ===== -->
-  <section id="lucrari" aria-labelledby="h-work">
-    <div class="chap-head grid">
-      <p class="label rv">Capitolul 01 · Lucrări</p>
-      <h2 id="h-work" class="rv" style="--i:1">Ce am construit și unde am produs.</h2>
-    </div>
-
-    <!-- TODO: adaugă perioadele (ex. „2024 – prezent”) în .p-info când le primim -->
-    <div class="work">
-
-      <article class="panel sage" aria-labelledby="p1">
-        <div class="p-meta">
-          <span class="p-num">01 / 04</span>
-          <h3 id="p1">ORYNTECH Guest Club</h3>
-          <p class="p-role">Produs SaaS HoReCa · construit cu Claude Code</p>
-          <p class="p-desc">Platformă de fidelizare pentru restaurante și cafenele. Clienții scanează un cod QR sau ating un stand NFC de pe masă, fără aplicație de instalat, iar localul primește mai multe vânzări și clienți care revin.</p>
-          <a class="p-action" href="https://horeca.oryntech.ai/" target="_blank" rel="noopener">Vezi platforma <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="p-media" aria-hidden="true">
-          <div class="layer cover-qr">
-            <div class="qr-card"><div class="qr-code"></div><b>SCANEAZĂ</b></div>
-            <div class="tags">
-              <span>Meniu digital</span><span>Comenzi la masă</span><span>Puncte &amp; premii</span>
-              <span>Oferte prin SMS</span><span>Rezervări online</span><span>Recenzii</span><span>Asistent AI 24/7</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="panel clay" aria-labelledby="p2">
-        <div class="p-meta">
-          <span class="p-num">02 / 04</span>
-          <h3 id="p2">ORYNTECH</h3>
-          <p class="p-role">Head of Production &amp; Strategie Creativă</p>
-          <p class="p-info">Automatizări și soluții AI</p>
-          <ul class="p-list">
-            <li>Am condus producția video: concept, filmare și editare, până la livrarea finală.</li>
-            <li>Am definit strategia creativă pentru campanii și conținutul de social media.</li>
-            <li>Am făcut apeluri de discovery cu clienții și am calificat lead-urile pentru vânzare.</li>
-            <li>Am construit în GoHighLevel funnel-uri, workflow-uri, CRM și automatizări de follow-up.</li>
-            <li>Am lucrat cu agenți AI și am integrat instrumente AI în fluxurile echipei.</li>
-          </ul>
-        </div>
-        <div class="p-media" aria-hidden="true">
-          <div class="layer cover-words">
-            <span>Producție</span><span class="o">Strategie</span><span>Automatizare</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="panel slate" aria-labelledby="p3">
-        <div class="p-meta">
-          <span class="p-num">03 / 04</span>
-          <h3 id="p3">Pick Games Craiova</h3>
-          <p class="p-role">Social Media Manager</p>
-          <p class="p-desc">Gestionez contul de social media de la strategie la publicare: concept, filmare, editare și postare.</p>
-        </div>
-        <div class="p-media" aria-hidden="true">
-          <div class="layer cover-words">
-            <span>Concept</span><span class="o">Filmare</span><span>Editare</span><span class="o">Postare</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="panel paper" aria-labelledby="p4">
-        <div class="p-meta">
-          <span class="p-num">04 / 04</span>
-          <h3 id="p4">Content Creator</h3>
-          <p class="p-role">Independent · TikTok, Instagram, YouTube</p>
-          <p class="p-desc">Postez constant short-form, cu accent pe storytelling, trenduri și conținut adaptat fiecărui public. Produc și editez singur video și audio, de la idee la publicare.</p>
-          <a class="p-action ghost" href="#contact">Cere exemple video</a>
-        </div>
-        <div class="p-media" aria-hidden="true">
-          <div class="layer cover-words">
-            <span>TikTok</span><span class="o">Instagram</span><span>YouTube</span>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ===== 02 DESPRE ===== -->
-  <section id="despre" aria-labelledby="h-about">
-    <div class="chap-head grid">
-      <p class="label rv">Capitolul 02 · Despre</p>
-      <h2 id="h-about" class="rv" style="--i:1">Creativ, cu AI în spate.</h2>
-    </div>
-    <div class="studio grid">
-      <figure class="studio-img rv">
-        <img src="assets/franco.jpg" width="900" height="900" alt="Alexandru-Ionuț Duică, portret alb-negru" loading="lazy">
-        <figcaption>Franco · Craiova, România · disponibil remote</figcaption>
-      </figure>
-      <div class="studio-text">
-        <p class="big rv">De la concept, filmare și editare până la funnel-uri și automatizări complete: <em>orientat spre rezultate.</em></p>
-        <p class="body rv" style="--i:1">La ORYNTECH am condus producția și strategia creativă, am făcut apeluri de discovery cu clienții și am construit automatizări complete în GoHighLevel. Gestionez social media pentru branduri locale, creez conținut pe TikTok, Instagram și YouTube și folosesc zilnic Claude, Claude Code și unelte de video AI.</p>
-        <div class="facts rv" style="--i:2">
-          <dl><dt class="label">Studii</dt><dd>Universitatea din Craiova<br>Silvicultură · 2023 – prezent</dd></dl>
-          <dl><dt class="label">Limbi</dt><dd>Română (nativ)<br>Engleză (nivel mediu)</dd></dl>
-          <dl><dt class="label">Altele</dt><dd>Prezentator de evenimente<br>Permis categoria B</dd></dl>
-          <dl><dt class="label">CV</dt><dd><a href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download>Descarcă CV (PDF) ↓</a></dd></dl>
-        </div>
+  <!-- PORTOFOLIU (social media & reclame) -->
+  <section id="portofoliu" class="wrap" aria-labelledby="h-pf">
+    <div class="pf-head rv">
+      <p class="tc"><span class="rec" aria-hidden="true"></span>Portofoliu <span class="tc-num" id="tcNum" aria-hidden="true">00:00:00:00</span></p>
+      <h2 id="h-pf">Ce am filmat<br>și editat.</h2>
+      <div class="tl" id="tl" aria-hidden="true">
+        <div class="tl-ruler"></div>
+        <div class="tl-track v"><span class="lab">V1</span><i style="left:4%;width:17%">Intro</i><i style="left:22%;width:9%"></i><i style="left:32%;width:24%">Reclamă</i><i style="left:57%;width:12%"></i><i style="left:70%;width:20%">Reel</i></div>
+        <div class="tl-track a"><span class="lab">A1</span><i style="left:4%;width:52%"></i><i style="left:57%;width:33%"></i></div>
+        <div class="tl-head" id="tlHead"></div>
       </div>
     </div>
+    <div class="pf-list">
+      <article class="co rv">
+        <button class="co-btn" aria-expanded="false" aria-controls="clips-magnolia">
+          <div>
+            <img class="co-logo" style="height:58px;margin:-8px 0 -6px -6px" src="assets/magnolia-logo.png" width="512" height="169" alt="Magnolia Residence">
+            <h3>Reels pentru apartamente, case și terenuri</h3>
+            <p class="what">Prezentări video verticale pentru Instagram, TikTok și Facebook.</p>
+            <span class="pill">Vezi clipurile <i class="chev" aria-hidden="true"></i></span>
+          </div>
+          <div class="stack" aria-hidden="true">
+            <div class="card back1"><img src="assets/work/magnolia-f1.jpg" alt="" loading="lazy"></div>
+            <div class="card back2"><img src="assets/work/magnolia-f2.jpg" alt="" loading="lazy"></div>
+            <div class="card front"><video src="assets/work/magnolia-preview.mp4" poster="assets/work/magnolia-f0.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+            <span class="count">8</span>
+          </div>
+        </button>
+        <div class="drawer"><div>
+          <div class="clips vert" id="clips-magnolia">
+            <button class="clip v" data-src="assets/work/magnolia-apartament.mp4" data-poster="assets/work/magnolia-apartament.jpg" aria-label="Redă: Apartament mobilat Magnolia Residence">
+              <img src="assets/work/magnolia-apartament.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/magnolia-1mai-franco.mp4" data-poster="assets/work/magnolia-1mai-franco.jpg" aria-label="Redă: Apartament 1 Mai, prezentat de mine – Magnolia Residence">
+              <img src="assets/work/magnolia-1mai-franco.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/magnolia-1mai-a.mp4" data-poster="assets/work/magnolia-1mai-a.jpg" aria-label="Redă: Apartament 1 Mai – Magnolia Residence">
+              <img src="assets/work/magnolia-1mai-a.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/magnolia-teren52.mp4" data-poster="assets/work/magnolia-teren52.jpg" aria-label="Redă: Teren 5,2 ha – Magnolia Residence">
+              <img src="assets/work/magnolia-teren52.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/magnolia-teren52-v2.mp4" data-poster="assets/work/magnolia-teren52-v2.jpg" aria-label="Redă: Teren 5,2 ha – Magnolia Residence">
+              <img src="assets/work/magnolia-teren52-v2.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/magnolia-teren46.mp4" data-poster="assets/work/magnolia-teren46.jpg" aria-label="Redă: Teren industrial 45.495 m² – Magnolia Residence">
+              <img src="assets/work/magnolia-teren46.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/magnolia-teren-panoramic.mp4" data-poster="assets/work/magnolia-teren-panoramic.jpg" aria-label="Redă: Teren cu panoramă – Magnolia Residence">
+              <img src="assets/work/magnolia-teren-panoramic.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/magnolia-vila.mp4" data-poster="assets/work/magnolia-vila.jpg" aria-label="Redă: Case la parter – Magnolia Residence">
+              <img src="assets/work/magnolia-vila.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div></div>
+      </article>
+      <article class="co rv">
+        <button class="co-btn" aria-expanded="false" aria-controls="clips-oryntech">
+          <div>
+            <img class="co-logo" src="assets/oryntech-logo.svg" width="2103" height="510" alt="ORYNTECH">
+            <h3>Film de brand și video de prezentare</h3>
+            <p class="what">Concept, montaj, color grading și sunet în DaVinci Resolve.</p>
+            <span class="pill">Vezi clipurile <i class="chev" aria-hidden="true"></i></span>
+          </div>
+          <div class="stack" aria-hidden="true">
+            <div class="card back1"><img src="assets/work/oryntech-intro.jpg" alt="" loading="lazy"></div>
+            <div class="card back2"><img src="assets/work/oryntech-site.jpg" alt="" loading="lazy"></div>
+            <div class="card front"><video src="assets/work/oryntech-preview.mp4" poster="assets/work/oryntech-intro.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+            <span class="count">2</span>
+          </div>
+        </button>
+        <div class="drawer"><div>
+          <div class="clips" id="clips-oryntech">
+            <button class="clip" data-src="assets/work/oryntech-intro.mp4" data-poster="assets/work/oryntech-intro.jpg" aria-label="Redă: Intro cinematic ORYNTECH">
+              <img src="assets/work/oryntech-intro.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip" data-src="assets/work/oryntech-site.mp4" data-poster="assets/work/oryntech-site.jpg" aria-label="Redă: Video de prezentare ORYNTECH">
+              <img src="assets/work/oryntech-site.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div></div>
+      </article>
+      <article class="co rv">
+        <button class="co-btn" aria-expanded="false" aria-controls="clips-pick">
+          <div>
+            <img class="co-logo" style="height:56px;border-radius:50%" src="assets/pick-games-logo.jpg" width="200" height="200" alt="Pick Games Craiova">
+            <h3>Reels pentru Pick Games Craiova</h3>
+            <p class="views"><b class="grad">1M+</b> vizualizări pe TikTok</p>
+            <p class="what">Conținut video pentru TikTok și Instagram, cu invitați și provocări în magazin.</p>
+            <span class="pill">Vezi clipurile <i class="chev" aria-hidden="true"></i></span>
+          </div>
+          <div class="stack" aria-hidden="true">
+            <div class="card back1"><img src="assets/work/pick-f1.jpg" alt="" loading="lazy"></div>
+            <div class="card back2"><img src="assets/work/pick-f2.jpg" alt="" loading="lazy"></div>
+            <div class="card front"><video src="assets/work/pick-preview.mp4" poster="assets/work/pick-f0.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+            <span class="count">9</span>
+          </div>
+        </button>
+        <div class="drawer"><div>
+          <div class="clips vert" id="clips-pick">
+            <button class="clip v" data-src="assets/work/pick-gta6.mp4" data-poster="assets/work/pick-gta6.jpg" aria-label="Redă clipul Pick Games 1">
+              <img src="assets/work/pick-gta6.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/pick-bercea.mp4" data-poster="assets/work/pick-bercea.jpg" aria-label="Redă clipul Pick Games 2">
+              <img src="assets/work/pick-bercea.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/pick-box.mp4" data-poster="assets/work/pick-box.jpg" aria-label="Redă clipul Pick Games 3">
+              <img src="assets/work/pick-box.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/pick-copii.mp4" data-poster="assets/work/pick-copii.jpg" aria-label="Redă clipul Pick Games 4">
+              <img src="assets/work/pick-copii.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/pick-colet.mp4" data-poster="assets/work/pick-colet.jpg" aria-label="Redă clipul Pick Games 5">
+              <img src="assets/work/pick-colet.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/pick-jocuri.mp4" data-poster="assets/work/pick-jocuri.jpg" aria-label="Redă clipul Pick Games 6">
+              <img src="assets/work/pick-jocuri.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/pick-dulciuri.mp4" data-poster="assets/work/pick-dulciuri.jpg" aria-label="Redă clipul Pick Games 7">
+              <img src="assets/work/pick-dulciuri.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/pick-colaj.mp4" data-poster="assets/work/pick-colaj.jpg" aria-label="Redă clipul Pick Games 8">
+              <img src="assets/work/pick-colaj.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+            <button class="clip v" data-src="assets/work/pick-fise.mp4" data-poster="assets/work/pick-fise.jpg" aria-label="Redă clipul Pick Games 9">
+              <img src="assets/work/pick-fise.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div></div>
+      </article>
+    </div>
   </section>
 
-  <!-- ===== 03 SERVICII ===== -->
-  <section id="servicii" aria-labelledby="h-svc">
-    <div class="chap-head grid">
-      <p class="label rv">Capitolul 03 · Servicii</p>
-      <h2 id="h-svc" class="rv" style="--i:1">Cu ce te pot ajuta.</h2>
-    </div>
-    <div class="services">
-      <details class="svc rv">
-        <summary><span class="n label">01</span><h3 class="t">Producție video</h3></summary>
-        <div class="detail"><div>
-          <p>Concept, filmare, editare și livrare: short-form și video pentru campanii.</p>
-          <div class="tools"><span>Video editing</span><span>Strategie creativă</span><span>Storytelling</span><span>Short-form</span></div>
-        </div></div>
-      </details>
-      <details class="svc rv">
-        <summary><span class="n label">02</span><h3 class="t">Video &amp; imagine AI</h3></summary>
-        <div class="detail"><div>
-          <p>Cadre și clipuri generate cu Higgsfield, Seedance și Kling, integrate în producții reale.</p>
-          <div class="tools"><span>Higgsfield</span><span>Seedance</span><span>Kling</span><span>Figma</span></div>
-        </div></div>
-      </details>
-      <details class="svc rv">
-        <summary><span class="n label">03</span><h3 class="t">Social media</h3></summary>
-        <div class="detail"><div>
-          <p>Strategie, conținut și publicare pentru branduri, cu storytelling și trenduri.</p>
-          <div class="tools"><span>TikTok</span><span>Instagram</span><span>YouTube</span><span>Meta Ads</span></div>
-        </div></div>
-      </details>
-      <details class="svc rv">
-        <summary><span class="n label">04</span><h3 class="t">Automatizări &amp; AI</h3></summary>
-        <div class="detail"><div>
-          <p>Funnel-uri, CRM, workflow-uri și follow-up automat în GoHighLevel, plus agenți și unelte AI construite cu Claude.</p>
-          <div class="tools"><span>GoHighLevel</span><span>CRM &amp; funnels</span><span>Discovery calls</span><span>Claude</span><span>Claude Code</span><span>ChatGPT</span><span>Agenți AI</span><span>Vibe coding</span></div>
-        </div></div>
-      </details>
+  <!-- LUCRĂRI -->
+  <section id="lucrari" class="wrap" aria-labelledby="h-work">
+    <div class="head rv">
+      <p class="eyebrow">Lucrări</p>
+      <h2 id="h-work">Ce am construit și unde am lucrat.</h2>
     </div>
 
-    <div class="notes grid">
-      <!-- TODO: adaugă video-urile (embed YouTube/Instagram/TikTok sau fișiere mp4) -->
-      <div class="note rv">
-        <p class="label">Portofoliu video</p>
-        <h3>Reels, campanii și video AI, în curând aici.</h3>
-        <p>Până atunci, cere-mi exemple direct și îți trimit lucrările relevante pentru proiectul tău.</p>
+    <h3 class="xp-title rv">Experiență</h3>
+    <div class="xp">
+      <article class="job wide rv" aria-labelledby="j1">
+        <div>
+          <p class="org"><img class="org-logo" src="assets/oryntech-logo.svg" width="2103" height="510" alt="ORYNTECH"><small>Automatizări și soluții AI</small></p>
+          <h4 id="j1">Head of Production &amp; Strategie Creativă</h4>
+          <p class="period">Februarie 2026 – prezent</p>
+        </div>
+        <ul>
+          <li>Am condus producția video: concept, filmare, montaj, color grading și sunet în DaVinci Resolve, până la livrarea finală.</li>
+          <li>Am definit strategia creativă pentru campanii și conținutul de social media.</li>
+          <li>Am făcut apeluri de discovery cu clienții și am calificat lead-urile pentru vânzare.</li>
+          <li>Am construit funnel-uri, workflow-uri, CRM și follow-up automat.</li>
+          <li>Am lucrat cu agenți AI și am integrat instrumente AI în fluxurile echipei.</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="feature rv" aria-labelledby="p1">
+      <div class="copy">
+        <p class="kind">Produs SaaS pentru HoReCa</p>
+        <h3 id="p1">ORYNTECH Guest Club</h3>
+        <p class="desc">Platformă de fidelizare pentru restaurante și cafenele. Clienții scanează codul QR de pe masă, fără aplicație. Localul vinde mai mult și clienții revin.</p>
+        <ul class="feats">
+          <li>Meniu digital</li><li>Comenzi la masă</li><li>Puncte și premii</li>
+          <li>Oferte prin SMS</li><li>Rezervări online</li><li>Asistent AI non-stop</li>
+        </ul>
+        <a class="btn btn-fill btn-mid" href="https://horeca.oryntech.ai/" target="_blank" rel="noopener">Vezi platforma</a>
       </div>
-      <!-- TODO: adaugă insignele Claude Academy (titlu, dată, link de verificare) -->
-      <div class="note rv" style="--i:1">
-        <p class="label">Certificări</p>
-        <h3>Învăț continuu.</h3>
-        <p>Cursuri Anthropic (Claude Academy) și alte certificări, fiecare cu link public de verificare. În curând.</p>
+      <div class="devices" aria-label="ORYNTECH Guest Club pe tabletă și telefon" role="img">
+        <div class="tab"><img src="assets/guest-club-tablet.jpg" width="760" height="712" loading="lazy" alt=""></div>
+        <div class="ph"><img src="assets/guest-club-phone.jpg" width="404" height="880" loading="lazy" alt=""></div>
       </div>
+    </article>
+
+  </section>
+
+  <!-- CERTIFICĂRI -->
+  <section id="certificari" class="wrap" aria-labelledby="h-cert">
+    <div class="head rv">
+      <p class="eyebrow">Certificări</p>
+      <h2 id="h-cert">Învăț în fiecare zi.</h2>
+    </div>
+    </div>
+    <p class="cert-from rv">Claude Academy de la Anthropic · 6 cursuri absolvite</p>
+    <div class="certs">
+      <a class="cert rv" href="https://academy.claude.com/verify/3af5883d9fe9ffb68f32c5d541a9d40e" target="_blank" rel="noopener">
+        <img src="assets/certs/claude-101.jpg" width="720" height="481" alt="Insigna Claude Academy: Claude 101" loading="lazy">
+        <div><h3>Claude 101</h3><p>25 noiembrie 2026<span class="vf">Verifică</span></p></div>
+      </a>
+      <a class="cert rv" href="https://academy.claude.com/verify/6d226bb130cf7dd68f998b929bc001e9" target="_blank" rel="noopener">
+        <img src="assets/certs/claude-code-101.jpg" width="720" height="481" alt="Insigna Claude Academy: Claude Code 101" loading="lazy">
+        <div><h3>Claude Code 101</h3><p>26 noiembrie 2026<span class="vf">Verifică</span></p></div>
+      </a>
+      <a class="cert rv" href="https://academy.claude.com/verify/5e6b44c3481decfb68201bf83889624e" target="_blank" rel="noopener">
+        <img src="assets/certs/ai-fluency-framework-and-foundations.jpg" width="720" height="481" alt="Insigna Claude Academy: AI Fluency: Framework and foundations" loading="lazy">
+        <div><h3>AI Fluency: Framework and foundations</h3><p>26 noiembrie 2026<span class="vf">Verifică</span></p></div>
+      </a>
+      <a class="cert rv" href="https://academy.claude.com/verify/8b8cf018f1a8e6ec1bc112660f75050e" target="_blank" rel="noopener">
+        <img src="assets/certs/ai-capabilities-and-limitations.jpg" width="720" height="481" alt="Insigna Claude Academy: AI capabilities and limitations" loading="lazy">
+        <div><h3>AI capabilities and limitations</h3><p>28 noiembrie 2026<span class="vf">Verifică</span></p></div>
+      </a>
+      <a class="cert rv" href="https://academy.claude.com/verify/cca7ad4800930603931ad158cf8c13d8" target="_blank" rel="noopener">
+        <img src="assets/certs/building-effective-human-agent-teams.jpg" width="720" height="481" alt="Insigna Claude Academy: Building effective human-agent teams" loading="lazy">
+        <div><h3>Building effective human-agent teams</h3><p>28 noiembrie 2026<span class="vf">Verifică</span></p></div>
+      </a>
+      <a class="cert rv" href="https://academy.claude.com/verify/f687737de3865cbe3a64006fae7394c8" target="_blank" rel="noopener">
+        <img src="assets/certs/ai-fluency-for-builders.jpg" width="720" height="481" alt="Insigna Claude Academy: AI Fluency for builders" loading="lazy">
+        <div><h3>AI Fluency for builders</h3><p>28 noiembrie 2026<span class="vf">Verifică</span></p></div>
+      </a>
     </div>
   </section>
 
-  <!-- ===== 04 CONTACT ===== -->
-  <section id="contact" class="contact grid" aria-labelledby="h-contact">
-    <p class="label">Capitolul 04 · Contact</p>
-    <h2 id="h-contact">Hai să facem ceva care se vede.</h2>
-    <p class="sub">Producție video, conținut pentru social media sau automatizări care aduc clienți. Scrie-mi și îți răspund repede.</p>
-    <div class="actions">
-      <a class="mail" href="mailto:alexandru.duicaa@gmail.com">alexandru.duicaa@gmail.com</a>
-      <div class="alt">
-        <a href="tel:+40724305345">+40 724 305 345</a>
-        <a href="https://wa.me/40724305345" target="_blank" rel="noopener">WhatsApp ↗</a>
+
+  <!-- SERVICII -->
+  <section id="servicii" class="wrap" aria-labelledby="h-svc">
+    <div class="head rv">
+      <p class="eyebrow">Servicii</p>
+      <h2 id="h-svc">Cu ce te pot ajuta.</h2>
+    </div>
+    <div class="svcs">
+      <div class="svc rv">
+        <div class="viz v-tl" aria-hidden="true">
+          <span class="v-tc">00:00:00:00</span>
+          <div class="v-tr"><b>V2</b><i style="left:30%;width:16%"></i><i style="left:66%;width:12%"></i></div>
+          <div class="v-tr o"><b>V1</b><i style="left:4%;width:24%">Hook</i><i style="left:29%;width:30%">B-roll</i><i style="left:60%;width:20%">Produs</i><i style="left:81%;width:15%">CTA</i></div>
+          <div class="v-tr a"><b>A1</b><i style="left:4%;width:92%"></i></div>
+          <span class="v-ph"></span>
+        </div>
+        <h3>Producție video</h3>
+        <p>Concept, filmare, editare și livrare: short-form și video pentru campanii. În DaVinci Resolve fac montajul, color grading-ul și sunetul.</p>
+        <div class="chips"><span class="chip">DaVinci Resolve</span><span class="chip">Color grading</span><span class="chip">Sunet</span><span class="chip">Video editing</span><span class="chip">Storytelling</span><span class="chip">Short-form</span><span class="chip">Strategie creativă</span></div>
+      </div>
+      <div class="svc rv" style="--i:1">
+        <div class="viz v-ai" aria-hidden="true">
+          <img src="assets/work/oryntech-f-ai.jpg" alt="" loading="lazy">
+          <div class="v-prompt"><span class="v-txt"></span><span class="v-caret"></span><span class="v-st">Generez…</span></div>
+        </div>
+        <h3>Video &amp; imagine AI</h3>
+        <p>Cadre și clipuri generate cu Higgsfield, Seedance și Kling, integrate în producții reale.</p>
+        <div class="chips"><span class="chip">Higgsfield</span><span class="chip">Seedance</span><span class="chip">Kling</span><span class="chip">Figma</span></div>
+      </div>
+      <div class="svc rv">
+        <div class="viz v-feed" aria-hidden="true">
+          <div class="v-col"><div><img src="assets/work/th/pick-gta6.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-apartament.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-box.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-teren52.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-colet.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-gta6.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-apartament.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-box.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-teren52.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-colet.jpg" alt="" loading="lazy"></div></div><div class="v-col"><div><img src="assets/work/th/magnolia-vila.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-bercea.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-1mai-a.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-copii.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-teren46.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-vila.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-bercea.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-1mai-a.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-copii.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-teren46.jpg" alt="" loading="lazy"></div></div><div class="v-col"><div><img src="assets/work/th/pick-jocuri.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-1mai-franco.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-dulciuri.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-colaj.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-apartament.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-jocuri.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-1mai-franco.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-dulciuri.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-colaj.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-apartament.jpg" alt="" loading="lazy"></div></div><div class="v-col"><div><img src="assets/work/th/magnolia-teren46.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-colaj.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-vila.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-gta6.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-1mai-a.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-teren46.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-colaj.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-vila.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-gta6.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-1mai-a.jpg" alt="" loading="lazy"></div></div><div class="v-col"><div><img src="assets/work/th/pick-dulciuri.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-teren52.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-bercea.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-1mai-franco.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-box.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-dulciuri.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-teren52.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-bercea.jpg" alt="" loading="lazy"><img src="assets/work/th/magnolia-1mai-franco.jpg" alt="" loading="lazy"><img src="assets/work/th/pick-box.jpg" alt="" loading="lazy"></div></div>
+        </div>
+        <h3>Social media</h3>
+        <p>Strategie, conținut și publicare pentru branduri, cu storytelling și trenduri.</p>
+        <div class="chips"><span class="chip">TikTok</span><span class="chip">Instagram</span><span class="chip">YouTube</span><span class="chip">Meta Ads</span></div>
+      </div>
+      <div class="svc rv" style="--i:1">
+        <div class="viz v-chat" aria-hidden="true">
+          <p class="v-who">Asistent AI</p>
+          <div class="v-msgs">
+            <p class="in">Bună! Aveți masă pentru 4, vineri seara?</p>
+            <p class="out">Sigur! Vineri, 20:00, masă pentru 4.</p>
+            <p class="sys">Rezervare salvată în CRM</p>
+          </div>
+        </div>
+        <h3>Automatizări &amp; AI</h3>
+        <p>Funnel-uri, CRM, workflow-uri și follow-up automat, plus unelte și agenți AI construiți cu Claude.</p>
+        <div class="chips"><span class="chip">Automatizări</span><span class="chip">CRM &amp; funnels</span><span class="chip">Claude Code</span><span class="chip">Agenți AI</span><span class="chip">ChatGPT</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap" aria-labelledby="h-contact">
+    <div class="contact rv">
+      <h2 id="h-contact">Hai să facem ceva care se vede.</h2>
+      <p>Producție video, conținut pentru social media sau automatizări care aduc clienți. Scrie-mi și îți răspund repede.</p>
+      <div class="cta">
+        <a class="btn btn-fill" href="mailto:alexandru.duicaa@gmail.com">Trimite un email</a>
+        <a class="btn btn-line" href="https://wa.me/40724305345" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-line" href="tel:+40724305345">+40 724 305 345</a>
       </div>
       <!-- TODO: adaugă linkurile Instagram / TikTok / LinkedIn când avem handle-urile exacte -->
     </div>
   </section>
 </main>
 
-<footer class="grid">
-  <span class="c1">© <span id="yr">2026</span> Alexandru-Ionuț Duică · Franco Vision</span>
-  <nav class="c2" aria-label="Subsol">
-    <a href="#lucrari">Lucrări</a><a href="#despre">Despre</a><a href="#servicii">Servicii</a><a href="#contact">Contact</a>
-  </nav>
-  <span class="c3">Craiova, România</span>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Videoclip">
+    <video id="lbv" controls playsinline></video>
+    <button class="x" id="lbx" aria-label="Închide">×</button>
+  </div>
+
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Alexandru-Ionuț Duică · Franco Vision · Craiova, România</span>
+    <nav aria-label="Subsol"><a href="#lucrari">Lucrări</a><a href="#certificari">Certificări</a><a href="#servicii">Servicii</a><a href="mailto:alexandru.duicaa@gmail.com">alexandru.duicaa@gmail.com</a></nav>
+  </div>
 </footer>
 
 <script>
 (function () {
-  var doc = document.documentElement;
-  doc.classList.add('js');
+  document.documentElement.classList.add('js');
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // mobile menu
-  var btn = document.getElementById('menuBtn'), links = document.getElementById('links');
+  var btn = document.getElementById('menuBtn'), links = document.getElementById('links'), nav = document.getElementById('nav');
   function setMenu(open) { links.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Închide' : 'Meniu'; }
   btn.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
   links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (links.classList.contains('open')) { setMenu(false); btn.focus(); return; }
-    var open = document.activeElement && document.activeElement.closest('details[open]');
-    if (open) { open.removeAttribute('open'); open.querySelector('summary').focus(); }
-  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); btn.focus(); } });
 
-  // header turns solid after the hero (section boundary, not scroll distance)
-  var hdr = document.getElementById('hdr'), hero = document.querySelector('.hero');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // reveal + panel mask
-  var targets = document.querySelectorAll('.rv, .panel');
-  if (!('IntersectionObserver' in window)) {
-    targets.forEach(function (el) { el.classList.add('in'); }); hdr.classList.add('solid'); return;
+
+  // timeline playhead follows scroll through the portfolio section
+  var tl = document.getElementById('tl'), head = document.getElementById('tlHead'), tcn = document.getElementById('tcNum'), pfSec = document.getElementById('portofoliu');
+  function tlTick() {
+    var r = pfSec.getBoundingClientRect(), vh = innerHeight;
+    var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height * .6)));
+    var w = tl.clientWidth - 34; head.style.setProperty('--x', (p * w) + 'px');
+    var f = Math.round(p * 160 * 24), sec = Math.floor(f / 24);
+    tcn.textContent = '00:' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0') + ':' + String(f % 24).padStart(2, '0');
   }
+  var tlRaf = 0; window.addEventListener('scroll', function () { if (!tlRaf) tlRaf = requestAnimationFrame(function () { tlRaf = 0; tlTick(); }); }, { passive: true });
+  window.addEventListener('resize', tlTick); tlTick();
+
+  // portofoliu: preview on hover / in view, expand on click, lightbox
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.co:not(.co-soon)').forEach(function (co) {
+    var b = co.querySelector('.co-btn'), pv = co.querySelector('.stack video');
+    // preview loops on its own whenever the card is on screen (paused off-screen to save battery)
+    function play() { if (pv && !reduce) { var p = pv.play(); if (p) p.catch(function(){}); } }
+    function stop() { if (pv) pv.pause(); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? play() : stop(); }); }, { threshold: .25 }).observe(b);
+    } else play();
+    b.addEventListener('click', function () {
+      var open = !co.classList.contains('open');
+      co.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+      if (open && !reduce) co.querySelectorAll('.clip').forEach(function (c, i) {
+        c.animate([{ opacity: 0, transform: 'translateY(-30px) scale(.9) rotate(' + (i % 2 ? 3 : -3) + 'deg)' }, { opacity: 1, transform: 'none' }],
+          { duration: 600, delay: 80 + i * 70, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'backwards' });
+      });
+    });
+  });
+  var lb = document.getElementById('lb'), lbv = document.getElementById('lbv'), lbx = document.getElementById('lbx'), last;
+  function openLb(c) { last = c; lb.classList.toggle('v', c.classList.contains('v')); lbv.poster = c.dataset.poster || ''; lbv.src = c.dataset.src; lb.classList.add('on'); lbx.focus(); var p = lbv.play(); if (p) p.catch(function(){}); }
+  function closeLb() { lb.classList.remove('on'); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); if (last) last.focus(); }
+  document.querySelectorAll('.clip').forEach(function (c) { c.addEventListener('click', function () { openLb(c); }); });
+  lbx.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
+
+  // servicii: mini-animații, rulează doar cât cardul e pe ecran
+  (function () {
+    var svcs = [].slice.call(document.querySelectorAll('.svc')); if (!svcs.length) return;
+    var rm = matchMedia('(prefers-reduced-motion: reduce)').matches, vis = new Set(), raf = 0, t0 = performance.now();
+    var tl = document.querySelector('.v-tl'), ph = tl && tl.querySelector('.v-ph'), tc = tl && tl.querySelector('.v-tc');
+    var ai = document.querySelector('.v-ai'), aiImg = ai && ai.querySelector('img'), aiTxt = ai && ai.querySelector('.v-txt'), aiSt = ai && ai.querySelector('.v-st');
+    var prompt = 'cinematic, piramidă în deșert, golden hour, 35mm';
+    var chat = document.querySelector('.v-chat'), cm = chat ? [].slice.call(chat.querySelectorAll('.v-msgs p')) : [], typ = null;
+    var num = document.querySelector('.v-num'), counted = false;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function frame(now) {
+      raf = 0; var t = now - t0;
+      if (tl && vis.has(tl.parentNode)) { var p = (t % 6000) / 6000, w = tl.clientWidth - 52; ph.style.setProperty('--x', (24 + p * w) + 'px');
+        var f = Math.floor(p * 6 * 24 * 4); tc.textContent = '00:00:' + pad(Math.floor(f / 24) % 60) + ':' + pad(f % 24); }
+      if (ai && vis.has(ai.parentNode)) { var q = (t % 7000) / 7000, n = Math.min(prompt.length, Math.floor(q / .4 * prompt.length));
+        aiTxt.textContent = prompt.slice(0, n); var g = Math.min(1, Math.max(0, (q - .4) / .3));
+        aiImg.style.setProperty('--b', (18 * (1 - g)) + 'px'); aiImg.style.setProperty('--sat', (.2 + .8 * g)); aiImg.style.setProperty('--sc', 1.12 - .12 * g);
+        aiSt.textContent = q < .4 ? '' : g < 1 ? 'Generez ' + Math.round(g * 100) + '%' : 'Gata ✓'; }
+      if (chat && vis.has(chat.parentNode)) { var c = (t % 9000) / 9000;
+        if (!typ) { typ = document.createElement('p'); typ.className = 'typing'; typ.innerHTML = '<i></i><i></i><i></i>'; cm[1].parentNode.insertBefore(typ, cm[1]); }
+        cm[0].classList.toggle('hide', c < .06 || c > .94); typ.style.display = (c > .2 && c < .38) ? '' : 'none';
+        cm[1].classList.toggle('hide', c < .38 || c > .94); cm[2].classList.toggle('hide', c < .55 || c > .94); }
+      if (vis.size) raf = requestAnimationFrame(frame);
+    }
+    function count() { if (!num || counted) return; counted = true; var s = performance.now();
+      (function step(n) { var k = Math.min(1, (n - s) / 2200), e = 1 - Math.pow(1 - k, 3), v = Math.round(1000000 * e);
+        num.textContent = k < 1 ? v.toLocaleString('ro-RO') : '1M+'; if (k < 1) requestAnimationFrame(step); })(s); }
+    if (rm || !('IntersectionObserver' in window)) {
+      if (num) num.textContent = '1M+'; if (aiTxt) { aiTxt.textContent = prompt; aiSt.textContent = 'Gata ✓'; }  return;
+    }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      var v = e.target.querySelector('video');
+      if (e.isIntersecting) { vis.add(e.target); e.target.classList.add('on'); if (v) { v.preload = 'auto'; var pr = v.play(); if (pr) pr.catch(function(){}); } if (e.target.querySelector('.v-num')) count(); }
+      else { vis.delete(e.target); e.target.classList.remove('on'); if (v) v.pause(); }
+    }); if (vis.size && !raf) raf = requestAnimationFrame(frame); }, { threshold: .3 });
+    svcs.forEach(function (el) { io.observe(el); });
+  })();
+
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-  targets.forEach(function (el) { io.observe(el); });
-
-  new IntersectionObserver(function (entries) {
-    hdr.classList.toggle('solid', !entries[0].isIntersecting);
-  }, { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
+  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>

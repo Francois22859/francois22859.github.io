@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://francois22859.github.io/assets/franco.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23000'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='36' fill='%23ff6a2b'>F</text></svg>">
+<link rel="alternate" hreflang="en" href="https://francois22859.github.io/en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
@@ -60,6 +61,10 @@
   .links { display: flex; gap: 28px; list-style: none; font-size: 12.5px; letter-spacing: .005em; }
   .links a { color: rgba(245,245,247,.8); transition: color .2s var(--ease); }
   .links a:hover { color: #fff; }
+  .nav-r { display: flex; align-items: center; gap: 18px; }
+  .lang { font-size: 12.5px; font-weight: 500; letter-spacing: .02em; color: rgba(245,245,247,.8); padding: 6px 2px; transition: color .2s var(--ease); }
+  .lang:hover { color: #fff; }
+  .lang b { color: var(--accent); font-weight: 600; }
   .menu-btn { display: none; background: none; border: 0; color: var(--ink); font: 500 13px var(--font); padding: 8px 4px; cursor: pointer; }
 
   /* ---------- buttons with press feedback ---------- */
@@ -451,8 +456,11 @@
       <li><a href="#servicii">Servicii</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn btn-fill btn-sm nav-cta" href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download>Descarcă CV</a>
-    <button class="menu-btn" id="menuBtn" aria-controls="links" aria-expanded="false">Meniu</button>
+    <div class="nav-r">
+      <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="English version"><b>RO</b> / EN</a>
+      <a class="btn btn-fill btn-sm nav-cta" href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download>Descarcă CV</a>
+      <button class="menu-btn" id="menuBtn" aria-controls="links" aria-expanded="false">Meniu</button>
+    </div>
   </nav>
 </header>
 

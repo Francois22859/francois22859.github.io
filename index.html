@@ -241,8 +241,11 @@
   .job .org { font-size: 15px; font-weight: 600; color: var(--accent); letter-spacing: -.01em; }
   .job .org-logo { display:block; height:34px; width:auto; margin-bottom:8px; }
     .job .org small { display: block; font-size: 14px; font-weight: 400; color: #a1a1a6; margin-top: 2px; }
-  .job .org-link { display: inline-block; font-size: 14px; font-weight: 500; color: var(--accent); margin-top: 6px; }
-  @media (hover: hover) { .job .org-link:hover { text-decoration: underline; } }
+  .job .org-link { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--accent); margin-top: 8px; }
+  .job .org-link svg { width: 15px; height: 15px; flex: none; }
+  .job .org-link span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(255,106,43,.55); transition: text-decoration-color .2s var(--ease); }
+  .job .org-link i { font-style: normal; transition: transform .2s var(--ease); }
+  @media (hover: hover) { .job .org-link:hover span { text-decoration-color: var(--accent); } .job .org-link:hover i { transform: translate(2px,-2px); } }
   .job h4 { font-size: 22px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; margin-top: 14px; }
   .job p:not(.org), .job ul { font-size: 16px; line-height: 1.55; color: #d2d2d7; margin-top: 10px; }
   .job ul { list-style: none; margin-top: 0; }
@@ -638,7 +641,7 @@
     <div class="xp">
       <article class="job wide rv" aria-labelledby="j1">
         <div>
-          <p class="org"><img class="org-logo" src="assets/oryntech-logo.svg" width="2103" height="510" alt="ORYNTECH"><small>Automatizări și soluții AI</small><a class="org-link" href="https://oryntech.ai/" target="_blank" rel="noopener">oryntech.ai ↗</a></p>
+          <p class="org"><img class="org-logo" src="assets/oryntech-logo.svg" width="2103" height="510" alt="ORYNTECH"><small>Automatizări și soluții AI</small><a class="org-link" href="https://oryntech.ai/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>oryntech.ai</span><i aria-hidden="true">↗</i></a></p>
           <h4 id="j1">Head of Production &amp; Strategie Creativă</h4>
           <p class="period">Februarie 2026 – prezent</p>
         </div>

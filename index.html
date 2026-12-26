@@ -458,6 +458,25 @@
   }
   @media (max-width: 430px) { .tree .ic { width: 46px; height: 46px; } .tree svg { width: 20px; height: 20px; } .tree a { font-size: 12px; } }
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"}}</script>
+<style>
+  main { position: relative; }
+  .hero { position: relative; z-index: 1; }
+  .fx { position: absolute; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s cubic-bezier(.2,.9,.25,1); }
+  .fx canvas { display: block; width: 100%; height: 100%; }
+  .fx-film { left: 0; right: 0; top: 0; height: 100svh; }
+  .fx-film.on { opacity: .9; }
+  /* portretul decupat: solid, doar baza se pierde în pagină */
+  .hero-img::after { display: none; }
+  .hero-img img { --fade: linear-gradient(#000 80%, rgba(0,0,0,.94) 85%, rgba(0,0,0,.78) 90%, rgba(0,0,0,.5) 94%, rgba(0,0,0,.2) 97.5%, transparent); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+  /* obiectivul: lângă titlul Portofoliu */
+  #portofoliu { position: relative; }
+  #portofoliu .pf-head { position: relative; }
+  .fx-lens { width: clamp(150px, 25vw, 330px); aspect-ratio: 1; right: 0; top: -34px; z-index: 0; }
+  .fx-lens.on { opacity: 1; }
+  #portofoliu .pf-head h2, #portofoliu .pf-head .tc, #portofoliu .tl { position: relative; z-index: 1; }
+  @media (max-width: 833px) { #portofoliu .pf-head h2 { font-size: 38px; } .fx-lens { width: 30vw; right: -2vw; top: 22px; } }
+</style>
 </head>
 <body>
 
@@ -481,6 +500,7 @@
 
 <main id="top">
 
+  <div class="fx fx-film" aria-hidden="true"></div>
   <!-- HERO -->
   <section class="hero wrap" aria-labelledby="h-name">
     <p class="eyebrow rv">Conținut · Reclame · Marketing · AI</p>
@@ -491,7 +511,7 @@
       <a class="btn btn-line" href="assets/CV_Alexandru-Ionut_Duica_2026.pdf" download>Descarcă CV</a>
     </div>
     <figure class="hero-img rv" style="--i:4">
-      <img src="assets/franco.jpg" width="900" height="900" alt="Portret Alexandru-Ionuț „Franco” Duică, în tricou alb, pe fundal negru" fetchpriority="high">
+      <img src="assets/franco-cut.png" width="900" height="900" alt="Portret Alexandru-Ionuț „Franco” Duică, în tricou alb, pe fundal negru" fetchpriority="high">
     </figure>
   </section>
 
@@ -509,6 +529,7 @@
   <!-- PORTOFOLIU (social media & reclame) -->
   <section id="portofoliu" class="wrap" aria-labelledby="h-pf">
     <div class="pf-head rv">
+      <div class="fx fx-lens" aria-hidden="true"></div>
       <p class="tc"><span class="rec" aria-hidden="true"></span>Portofoliu <span class="tc-num" id="tcNum" aria-hidden="true">00:00:00:00</span></p>
       <h2 id="h-pf">Ce am filmat<br>și editat.</h2>
       <div class="tl" id="tl" aria-hidden="true">
@@ -929,5 +950,7 @@
     o.observe(t);
   })();
 </script>
+<script type="module" src="assets/fx/film.js"></script>
+<script type="module" src="assets/fx/lens.js"></script>
 </body>
 </html>
